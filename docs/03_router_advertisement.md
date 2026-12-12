@@ -1,4 +1,4 @@
-## Punto 3: Detección de Prefijo de Red Anunciado por Router (Router Advertisement - RA)
+## Detección de Prefijo de Red Anunciado por Router (Router Advertisement - RA)
 
 ### 1. Introducción y Conceptos de Multicast Esenciales
 
