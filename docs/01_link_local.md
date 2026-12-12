@@ -1,5 +1,4 @@
 ## Configuración de la Dirección Link-Local
----
 
 ### 1. Introducción
 La configuración de la dirección link-local es el primer paso fundamental en la pila IPv6. Es mandatorio para cada interfaz habilitada para IPv6 y es el requisito previo para cualquier otro proceso de autoconfiguración (como SLAAC o DHCPv6) y para el funcionamiento del protocolo de Descubrimiento de Vecinos (NDP).
@@ -66,8 +65,7 @@ Para resolver esta ambigüedad a nivel del sistema operativo, Windows y macOS (y
 
 ---
 
-### 6. Análisis de los Ejemplos Solicitados
-Es crucial notar que **ninguno de los dos ejemplos proporcionados utiliza el formato EUI-64 clásico**. Esto es una excelente oportunidad para demostrar comprensión profunda: los sistemas operativos modernos han desactivado EUI-64 por defecto en favor de métodos de privacidad.
+### 6. Ejemplos de configuración
 
 #### Ejemplo 1: Windows con MAC `B0-35-9F-08-E1-48`
 - **Dirección resultante**: `fe80::4c75:ff36:5044:23c7%11`
