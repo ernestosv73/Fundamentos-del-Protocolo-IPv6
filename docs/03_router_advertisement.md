@@ -37,7 +37,7 @@ Estas banderas indican al host *cómo* debe obtener su configuración de red:
 
 | Bandera | Nombre | Significado cuando es `1` |
 |---------|--------|---------------------------|
-| **M** | Managed Address Configuration | El host **debe** usar DHCPv6 con estado (Stateful) para obtener su dirección IPv6 Global Unicast. |
+| **M** | Managed Address Configuration | El host debe usar DHCPv6 con estado (Stateful) para obtener su dirección IPv6 Global Unicast. |
 | **O** | Other Configuration | El host debe usar DHCPv6 para obtener *otra* información (ej. servidores DNS, dominio de búsqueda), incluso si la dirección IP se obtiene por SLAAC. |
 | **H** | Home Agent | El router que envía el anuncio es un Agente de Movilidad IPv6 (Mobile IPv6). |
 | **Prf** | Default Router Preference | Indica la preferencia del router como gateway por defecto: High (01), Medium (00) o Low (11). |
@@ -46,7 +46,7 @@ Estas banderas indican al host *cómo* debe obtener su configuración de red:
 El RA no solo lleva banderas en el encabezado, sino opciones estructuradas:
 
 1. **Prefix Information Option (PIO) - Tipo 3**:
-   - Contiene el **Prefijo de Red** (ej. `2001:db8:acad:1::/64`) y su tiempo de vida válido/preferido.
+   - Contiene el **Prefijo de Red** (ej. `2001:db8:abcd:1::/64`) y su tiempo de vida válido/preferido.
    - Incluye la **Bandera A (Autonomous)**: Si `A=1`, autoriza al host a usar este prefijo para autoconfigurar su dirección Global Unicast mediante SLAAC. *(Nota: La generación real de esta dirección se detalla en el Punto 4)*.
 2. **MTU Option - Tipo 5**: Indica el MTU recomendado para el enlace.
 3. **Source Link-Layer Address (SLLA) - Tipo 1**: La dirección MAC del router.
