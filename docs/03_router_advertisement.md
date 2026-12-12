@@ -102,7 +102,7 @@ Supongamos un host Linux (del ejemplo anterior) que acaba de validar su link-loc
 | **Header** | M Flag | `0` (No usar DHCPv6 para direcciones) |
 | **Header** | O Flag | `0` (No usar DHCPv6 para otra info) |
 | **Header** | Router Lifetime | `1800` segundos (30 minutos como gateway) |
-| **Opción 1** | PIO (Tipo 3) | Prefijo: `2001:db8:acad:1::/64`, **A Flag = 1** (Permitir SLAAC), Valid Lifetime: 7200s. |
+| **Opción 1** | PIO (Tipo 3) | Prefijo: `2001:db8:abcd:1::/64`, **A Flag = 1** (Permitir SLAAC), Valid Lifetime: 7200s. |
 | **Opción 2** | RDNSS (Tipo 25)| Lifetime: 3600s, DNS Server: `2001:4860:4860::8888` (Google DNS IPv6) |
 
 #### Resultado en el Host:
