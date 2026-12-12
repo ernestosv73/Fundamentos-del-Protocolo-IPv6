@@ -28,7 +28,7 @@ El descubrimiento de routers y prefijos se realiza mediante un diálogo de dos m
 
 ---
 
-### 3. Anatomía del Mensaje RA y sus Banderas (Flags)
+### 3. Formato del Mensaje RA y sus Banderas (Flags)
 
 El mensaje RA contiene un encabezado con banderas de control y una serie de **Opciones** que transportan la información detallada.
 
