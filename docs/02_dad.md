@@ -1,8 +1,8 @@
-## Punto 2: Comprobación de Direcciones Duplicadas (DAD)
+## Comprobación de Direcciones Duplicadas (DAD)
 
 ### 1. Introducción: Una Innovación Nativa de IPv6
 
-El proceso de **Detección de Direcciones Duplicadas (DAD - Duplicate Address Detection)** es un mecanismo fundamental y **nativo del protocolo IPv6**. A diferencia de IPv4, donde la prevención de conflictos de IP se delega a mecanismos posteriores y no estandarizados de forma estricta (como el *Gratuitous ARP*, definido en el RFC 5227, que es esencialmente un "parche" sobre ARP y propenso a fallos en redes con tormentas de broadcast o dispositivos que no responden), el DAD en IPv6 es **obligatorio**, robusto y está profundamente integrado en el protocolo de Descubrimiento de Vecinos (NDP). 
+El proceso de **Detección de Direcciones Duplicadas (DAD - Duplicate Address Detection)** es un mecanismo fundamental y nativo del protocolo IPv6. A diferencia de IPv4, donde la prevención de conflictos de IP se delega a mecanismos posteriores y no estandarizados de forma estricta (como el *Gratuitous ARP*, definido en el RFC 5227, que es esencialmente un "parche" sobre ARP y propenso a fallos en redes con tormentas de broadcast o dispositivos que no responden), el DAD en IPv6 es obligatorio, robusto y está profundamente integrado en el protocolo de Descubrimiento de Vecinos (NDP). 
 
 Ningún host IPv6 debe asignar una dirección a una interfaz antes de haber completado exitosamente el proceso de DAD para esa dirección.
 
