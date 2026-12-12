@@ -1,27 +1,8 @@
-# Proceso de autoconfiguración de Direcciones IPv6
-## Punto 1: Configuración de la Dirección Link-Local
-
-| Campo | Valor |
-|-------|-------|
-| **Módulo** | Fundamentos del Protocolo IPv6 |
-| **Tema** | Autoconfiguración de Direcciones Link-Local |
-| **Nivel** | Académico / Profesional |
-| **Estándares base** | RFC 4291, RFC 4862, RFC 4861, RFC 8981, RFC 7217, RFC 3972 |
-
----
-
-### Tabla de Contenidos
-1. [Introducción](#1-introducción)
-2. [Secuencia de Pasos para la Autoconfiguración](#2-secuencia-de-pasos-para-la-autoconfiguración)
-3. [Formación del Identificador de Interfaz (IID)](#3-formación-del-identificador-de-interfaz-iid)
-4. [El Concepto de Zone ID (Scope ID)]#4-el-concepto-de-zone-id-scope-id)
-5. [Referencias RFC](#5-referencias-rfc)
-6. [Análisis de los Ejemplos Solicitados](#6-análisis-de-los-ejemplos-solicitados)
-
+## Configuración de la Dirección Link-Local
 ---
 
 ### 1. Introducción
-La dirección **link-local** es el primer paso fundamental en la pila IPv6. Es **obligatoria** para cada interfaz habilitada para IPv6 y es el requisito previo para cualquier otro proceso de autoconfiguración (como SLAAC o DHCPv6) y para el funcionamiento del protocolo de Descubrimiento de Vecinos (NDP).
+La configuración de la dirección link-local es el primer paso fundamental en la pila IPv6. Es mandatorio para cada interfaz habilitada para IPv6 y es el requisito previo para cualquier otro proceso de autoconfiguración (como SLAAC o DHCPv6) y para el funcionamiento del protocolo de Descubrimiento de Vecinos (NDP).
 
 ---
 
