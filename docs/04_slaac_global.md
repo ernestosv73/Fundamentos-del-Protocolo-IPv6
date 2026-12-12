@@ -1,8 +1,8 @@
-## Punto 4: Autoconfiguración de Direcciones IPv6 Global Unicast sin Estado (SLAAC)
+## Autoconfiguración de Direcciones IPv6 Global Unicast sin Estado (SLAAC)
 
 ### 1. Conexión con el Proceso Anterior y Generación de la Dirección
 
-Como se describió en el **Punto 3**, el host recibe un mensaje **Router Advertisement (RA)** que contiene una *Prefix Information Option (PIO)*. Si la **Bandera A (Autonomous)** de esta opción está establecida en `1`, el host está autorizado a realizar la **Autoconfiguración de Direcciones sin Estado (SLAAC - Stateless Address Autoconfiguration)**.
+Como se describió en Unidad 3, el host recibe un mensaje **Router Advertisement (RA)** que contiene una *Prefix Information Option (PIO)*. Si la **Bandera A (Autonomous)** de esta opción está establecida en `1`, el host está autorizado a realizar la **Autoconfiguración de Direcciones sin Estado (SLAAC - Stateless Address Autoconfiguration)**.
 
 El proceso de generación es directo:
 1. El host toma el **Prefijo de Red** anunciado en el RA (ej. `2001:db8:acad:1::/64`).
@@ -14,15 +14,13 @@ El proceso de generación es directo:
 
 ### 2. El Paradigma de Múltiples Direcciones en IPv6
 
-A diferencia de IPv4, donde una interfaz de red típicamente posee una única dirección IP (y quizás una dirección de alias como caso excepcional), en IPv6 **es una característica nativa y esperada que una sola interfaz tenga múltiples direcciones IPv6 simultáneamente**. 
+A diferencia de IPv4, donde una interfaz de red típicamente posee una única dirección IP (y quizás una dirección de alias como caso excepcional), en IPv6 es una característica nativa y esperada que una sola interfaz tenga múltiples direcciones IPv6 simultáneamente. 
 
 Un host IPv6 moderno en una interfaz activa tendrá, como mínimo:
 - Una dirección **Link-Local** (obligatoria).
 - Una o más direcciones **Global Unicast** (públicas).
 - Una o más direcciones **Temporales** (para privacidad de salida).
 - Opcionalmente, direcciones **Unique Local (ULA)** o de multidifusión unidas al grupo.
-
-Esto no es un "parche", sino un diseño fundamental que permite separar la identidad del dispositivo (para escuchar conexiones) de su identidad de navegación (para iniciar conexiones).
 
 ---
 
@@ -40,7 +38,7 @@ Para mitigar el rastreo de usuarios a través de la red (ya que un IID fijo perm
 - **Uso:** Se utiliza como la dirección **pública principal** de la interfaz. Es la dirección que el host "anuncia" y en la que **escucha conexiones entrantes** (inbound).
 - **Ventaja:** Es **opaca** (no revela la MAC, protegiendo la privacidad frente a observadores locales), pero es **estable** dentro de la misma red (el hash siempre dará el mismo resultado para el mismo prefijo y clave). Esto evita que se rompan reglas de firewall o configuraciones de servidores que dependen de una IP fija, sin sacrificar la privacidad al cambiar de red (en una red nueva, el prefijo cambia, por lo que el hash y la dirección también cambian).
 
-> **Resumen de uso:** Un host usa su dirección *Stable Privacy* (o EUI-64) para que otros puedan encontrarlo y enviarle datos, y usa su dirección *Temporal* para navegar por internet sin ser rastreado.
+> **Resumen de uso:** Un host usa su dirección *Stable Privacy* para que otros puedan encontrarlo y enviarle datos, y usa su dirección *Temporal* para navegar por internet sin ser rastreado.
 
 ---
 
