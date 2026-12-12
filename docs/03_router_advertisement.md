@@ -2,7 +2,7 @@
 
 ### 1. Introducción y Conceptos de Multicast Esenciales
 
-Una vez que un host ha configurado y validado su dirección link-local (Puntos 1 y 2), el siguiente paso es descubrir la topología de la red. Para ello, IPv6 utiliza el **Neighbor Discovery Protocol (NDP)**, que se basa en mensajes ICMPv6. 
+Una vez que un host ha configurado y validado su dirección link-local, el siguiente paso es descubrir la topología de la red. Para ello, IPv6 utiliza el **Neighbor Discovery Protocol (NDP)**, que se basa en mensajes ICMPv6. 
 
 Antes de describir el intercambio, es fundamental comprender dos direcciones multicast de ámbito de enlace (*link-local scope*) críticas en este proceso:
 
