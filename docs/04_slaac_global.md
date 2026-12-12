@@ -57,7 +57,7 @@ Para mitigar el rastreo de usuarios a través de la red (ya que un IID fijo perm
 
 ### 5. Ejemplo Práctico de Autoconfiguración SLAAC
 
-**Escenario:** Un host Linux recibe el mensaje RA del Punto 3, que anuncia el prefijo `2001:db8:acad:1::/64` con la Bandera A=1. El host tiene habilitadas las extensiones de privacidad (RFC 8981) y Stable Privacy (RFC 7217).
+**Escenario:** Un host Linux recibe el mensaje RA, que anuncia el prefijo `2001:db8:abcd:1::/64` con la Bandera A=1. El host tiene habilitadas las extensiones de privacidad (RFC 8981) y Stable Privacy (RFC 7217).
 
 #### Paso 1: Generación de Direcciones
 El sistema operativo genera dos IIDs distintos para el mismo prefijo:
@@ -65,8 +65,8 @@ El sistema operativo genera dos IIDs distintos para el mismo prefijo:
 2. **IID Temporal (RFC 8981):** Aleatorio → `f8e7:d6c5:b4a3:9281`
 
 #### Paso 2: Ensamblaje y DAD
-- Dirección GUA Principal tentativa: `2001:db8:acad:1:2a3b:4c5d:6e7f:8a9b`
-- Dirección GUA Temporal tentativa: `2001:db8:acad:1:f8e7:d6c5:b4a3:9281`
+- Dirección GUA Principal tentativa: `2001:db8:abcd:1:2a3b:4c5d:6e7f:8a9b`
+- Dirección GUA Temporal tentativa: `2001:db8:abcd:1:f8e7:d6c5:b4a3:9281`
 - *Ambas pasan por el proceso DAD (ICMPv6 Tipo 135) de forma independiente.*
 
 #### Paso 3: Resultado Final en el Sistema Operativo
@@ -76,7 +76,7 @@ Al ejecutar el comando `ip -6 addr show dev eth0`, el administrador observa el s
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP qlen 1000
     inet6 fe80::620e:dcc2:cfac:5f0f/64 scope link 
        valid_lft forever preferred_lft forever
-    inet6 2001:db8:acad:1:2a3b:4c5d:6e7f:8a9b/64 scope global dynamic mngtmpaddr noprefixroute 
+    inet6 2001:db8:abcd:1:2a3b:4c5d:6e7f:8a9b/64 scope global dynamic mngtmpaddr noprefixroute 
        valid_lft 2591950sec preferred_lft 604750sec
-    inet6 2001:db8:acad:1:f8e7:d6c5:b4a3:9281/64 scope global temporary dynamic 
+    inet6 2001:db8:abcd:1:f8e7:d6c5:b4a3:9281/64 scope global temporary dynamic 
        valid_lft 86399sec preferred_lft 86399sec
