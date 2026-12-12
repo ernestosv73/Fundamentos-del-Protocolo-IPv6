@@ -5,10 +5,10 @@
 Como se describió en Unidad 3, el host recibe un mensaje **Router Advertisement (RA)** que contiene una *Prefix Information Option (PIO)*. Si la **Bandera A (Autonomous)** de esta opción está establecida en `1`, el host está autorizado a realizar la **Autoconfiguración de Direcciones sin Estado (SLAAC - Stateless Address Autoconfiguration)**.
 
 El proceso de generación es directo:
-1. El host toma el **Prefijo de Red** anunciado en el RA (ej. `2001:db8:acad:1::/64`).
-2. Genera un **Identificador de Interfaz (IID)** de 64 bits (utilizando los métodos descritos en el Punto 1: EUI-64, Stable Privacy o Pseudo-aleatorio).
-3. Concatena el prefijo y el IID para formar la dirección Global Unicast Address (GUA) tentativa: `2001:db8:acad:1::[IID]`.
-4. **Ejecución de DAD:** Antes de utilizar esta nueva dirección GUA, el host **repite el proceso de Detección de Direcciones Duplicadas (DAD)** descrito en el Punto 2, utilizando la nueva dirección GUA como *Target Address* en el mensaje Neighbor Solicitation. *(No se detalla el proceso de DAD aquí, ya que es idéntico al mecanismo validado para la dirección link-local).*
+1. El host toma el **Prefijo de Red** anunciado en el RA (ej. `2001:db8:abcd:1::/64`).
+2. Genera un **Identificador de Interfaz (IID)** de 64 bits (utilizando los métodos descritos en la Unidad 1: EUI-64, Stable Privacy o Pseudo-aleatorio).
+3. Concatena el prefijo y el IID para formar la dirección Global Unicast Address (GUA) tentativa: `2001:db8:abcd:1::[IID]`.
+4. **Ejecución de DAD:** Antes de utilizar esta nueva dirección GUA, el host **repite el proceso de Detección de Direcciones Duplicadas (DAD)** descrito en la Unidad 2, utilizando la nueva dirección GUA como *Target Address* en el mensaje Neighbor Solicitation. *(No se detalla el proceso de DAD aquí, ya que es idéntico al mecanismo validado para la dirección link-local).*
 
 ---
 
