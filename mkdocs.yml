@@ -1,0 +1,142 @@
+# ============================================================================
+# MkDocs Configuration - Guía de Estudio: Autoconfiguración IPv6
+# Tema: Material for MkDocs (https://squidfunk.github.io/mkdocs-material/)
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# Información del Sitio
+# ----------------------------------------------------------------------------
+site_name: Guía de Estudio - Autoconfiguración de direcciones IPv6
+site_description: Guía de estudio sobre los fundamentos de la autoconfiguración de direcciones IPv6, basado en estándares RFC.
+site_author: Ernesto Sánchez
+site_url: https://ernestosv73.github.io/Fundamentos-del-protocolo-IPv6/  
+
+# ----------------------------------------------------------------------------
+# Repositorio (opcional, muestra el ícono de GitHub en la cabecera)
+# ----------------------------------------------------------------------------
+repo_name: ernestosv73/Fundamentos-del-protocolo-IPv6
+repo_url: https://github.com/ernestosv73/Fundamentos-del-protocolo-IPv6
+edit_uri: edit/main/docs/
+
+# ----------------------------------------------------------------------------
+# Copyright (aparece en el pie de página)
+# ----------------------------------------------------------------------------
+copyright: >
+  Copyright &copy; 2026 Ernesto Sánchez – 
+  Material publicado bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+
+# ----------------------------------------------------------------------------
+# Tema: Material for MkDocs
+# ----------------------------------------------------------------------------
+theme:
+  name: material
+  language: es
+  
+  # Paleta de colores: soporta modo claro y oscuro automático
+  palette:
+    # Modo claro
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Cambiar a modo oscuro
+    
+    # Modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Cambiar a modo claro
+  
+  # Tipografía
+  font:
+    text: Roboto
+    code: Fira Code
+  
+  # Características del tema
+  features:
+    - navigation.instant          # Navegación instantánea (SPA)
+    - navigation.tracking         # La URL se actualiza con el encabezado visible
+    - navigation.indexes          # Índices de sección
+    - navigation.tabs             # Pestañas en la cabecera (si agregas más secciones)
+    - navigation.sections         # Secciones expandibles en la barra lateral
+    - navigation.top              # Botón "volver arriba"
+    - search.suggest              # Sugerencias en la búsqueda
+    - search.highlight            # Resaltado de resultados
+    - search.share                # Compartir enlaces de búsqueda
+    - content.code.copy           # Botón de copiar en bloques de código
+    - content.code.annotate       # Anotaciones en bloques de código
+    - content.tabs.link           # Sincronización de pestañas de código
+    - toc.follow                  # El índice lateral sigue el scroll
+
+# ----------------------------------------------------------------------------
+# Extensiones de Markdown
+# ----------------------------------------------------------------------------
+markdown_extensions:
+  # Extensiones estándar de Python Markdown
+  - abbr
+  - admonition                    # Cuadros de nota, warning, tip, etc.
+  - attr_list                     # Atributos HTML en elementos Markdown
+  - def_list
+  - footnotes                     # Notas al pie
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true             # Enlaces permanentes en los encabezados
+      toc_depth: 3
+  
+  # Extensiones de PyMdown (resaltado y elementos avanzados)
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.details              # Bloques colapsables
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys                 # Representación de teclas (ej. ++ctrl+c++)
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+# ----------------------------------------------------------------------------
+# Plugins
+# ----------------------------------------------------------------------------
+plugins:
+  - search:
+      lang:
+        - es
+        - en
+  - minify:
+      minify_html: true
+
+# ----------------------------------------------------------------------------
+# Navegación del Sitio
+# ----------------------------------------------------------------------------
+nav:
+  - 🏠 Inicio: index.md
+  - 📖 Contenido:
+    - 1. Dirección Link-Local: 01_link_local.md
+    - 2. Detección de Duplicadas (DAD): 02_dad.md
+    - 3. Router Advertisement (RA): 03_router_advertisement.md
+    - 4. Global Unicast (SLAAC): 04_slaac_global.md
+  - 📚 Referencias RFC: referencias.md
+  - 🧪 Laboratorios: laboratorios.md
