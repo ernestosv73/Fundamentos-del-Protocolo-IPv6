@@ -6,7 +6,7 @@
 # ----------------------------------------------------------------------------
 # Información del Sitio
 # ----------------------------------------------------------------------------
-site_name: Guía de estudio: Fundamentos del Protocolo IPv6
+site_name: "Guía de estudio: Fundamentos del Protocolo IPv6"
 site_description: Guía de estudio sobre los fundamentos de la autoconfiguración de direcciones IPv6, basado en estándares RFC.
 site_author: Ernesto Sánchez
 site_url: https://ernestosv73.github.io/Fundamentos-del-protocolo-IPv6/  
