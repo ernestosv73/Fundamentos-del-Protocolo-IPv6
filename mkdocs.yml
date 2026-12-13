@@ -138,5 +138,5 @@ nav:
     - 2. Detección de Duplicadas (DAD): 02_dad.md
     - 3. Router Advertisement (RA): 03_router_advertisement.md
     - 4. Global Unicast (SLAAC): 04_slaac_global.md
-  - 📚 Referencias RFC: referencias.md
-  - 🧪 Laboratorios: laboratorios.md
+  #- 📚 Referencias RFC: referencias.md
+  #- 🧪 Laboratorios: laboratorios.md
