@@ -1,0 +1,26 @@
+name: Deploy MkDocs to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+      
+      - name: Instalar dependencias
+        run: pip install mkdocs-material mkdocs-minify-plugin
+      
+      - name: Desplegar en GitHub Pages
+        run: mkdocs gh-deploy --force
