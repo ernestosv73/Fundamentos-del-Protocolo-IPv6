@@ -9,7 +9,7 @@ La configuración de la dirección link-local es el primer paso fundamental en l
 El proceso sigue un flujo estricto definido por los estándares de IPv6:
 
 1. **Inicialización de la Interfaz**: El sistema operativo detecta que la interfaz de red se ha activado (up) y tiene soporte para IPv6.
-2. **Generación del Identificador de Interfaz (IID)**: El sistema genera un identificador único de 64 bits para esa interfaz específica, ([se detalla en la sección 3](#3-formacion-del-identificador-de-interfaz-iid)).
+2. **Generación del Identificador de Interfaz (IID)**: El sistema genera un identificador único de 64 bits para esa interfaz específica, ([se detalla en la sección 3](#3-generacion-del-identificador-de-interfaz-iid)).
 3. **Ensamblaje de la Dirección Tentativa**: Se combina el prefijo link-local estándar (`fe80::/10`, que en la práctica se representa como los primeros 64 bits `fe80:0000:0000:0000`) con el IID de 64 bits, formando una dirección *tentativa* (ej. `fe80::[IID]`).
 4. **Detección de Direcciones Duplicadas (DAD - Duplicate Address Detection)**: Antes de asignar la dirección, el host envía un mensaje *Neighbor Solicitation* (NS) a la dirección de nodo solicitado (Solicited-Node) correspondiente a la dirección tentativa. Si no recibe un *Neighbor Advertisement* (NA) de respuesta en un tiempo determinado, la dirección se considera única. *(Nota: Este proceso se profundizará en la Unidad 2, pero es un paso inherente e ineludible de esta fase).*
 5. **Asignación Final**: Si el DAD es exitoso, la dirección deja de ser "tentativa" y se convierte en una dirección link-local válida y operativa en la interfaz.
