@@ -21,7 +21,7 @@ La dirección link-local tiene la estructura: `fe80::` + `0000:0000:0000` (54 bi
 El IID es la parte crítica que identifica al host en ese enlace local. Históricamente y en la actualidad, existen varios métodos para generarlo:
 
 #### A. EUI-64 (Extended Unique Identifier, 64 bits) - *RFC 4291*
-Es el método original y determinista. Se deriva directamente de la dirección MAC (48 bits) de la interfaz:
+Definido originalmente en el RFC 4291. El identificador se deriva directamente de la dirección MAC (48 bits) de la interfaz:
 1. Se toma la dirección MAC (ej. `00:11:22:33:44:55`).
 2. Se divide en dos mitades de 24 bits: `00:11:22` y `33:44:55`.
 3. Se inserta el valor hexadecimal `FF:FE` en el medio: `00:11:22:FF:FE:33:44:55`.
