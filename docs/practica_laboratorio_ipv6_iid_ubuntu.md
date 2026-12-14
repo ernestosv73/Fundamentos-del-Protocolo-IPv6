@@ -1,7 +1,7 @@
-# Práctica de Laboratorio: Auditoría de Métodos de Autogeneración de Direcciones IPv6 en Ubuntu Linux
+# Práctica de Laboratorio: Métodos de Autogeneración de Direcciones IPv6 en Ubuntu Linux
 
 ## Objetivo
-Determinar qué estándares IETF (SLAAC, EUI-64, RFC 7217, RFC 4941/8981) utiliza una interfaz inalámbrica en Ubuntu Linux para generar sus Identificadores de Interfaz (IID) y direcciones IPv6, correlacionando la configuración del kernel, el gestor de red (`NetworkManager`) y el estado operativo de la interfaz.
+Determinar qué estándares utiliza una interfaz inalámbrica en Ubuntu Linux para generar sus Identificadores de Interfaz (IID) y direcciones IPv6, correlacionando la configuración del kernel, el gestor de red (`NetworkManager`) y el estado operativo de la interfaz.
 
 ## Entorno de Referencia
 * **Sistema Operativo:** Ubuntu 22.04.5 LTS
