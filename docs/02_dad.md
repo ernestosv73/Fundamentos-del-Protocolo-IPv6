@@ -59,6 +59,7 @@ Tomemos el ejemplo del host Linux del punto anterior, que ha generado la direcci
 #### Paso 2: Flujo de Paquetes (Captura conceptual)
 
 **Paquete 1: Neighbor Solicitation (NS) - Enviado por el host**
+
 | Campo | Valor | Explicación |
 |-------|-------|-------------|
 | **Capa 2 (Ethernet)** | Origen: `00:0c:29:90:a3:93` <br> Destino: `33:33:FF:AC:5F:0F` | El destino MAC es el mapeo directo de la dirección multicast IPv6 (`33:33` + últimos 32 bits). |
