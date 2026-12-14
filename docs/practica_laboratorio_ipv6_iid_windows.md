@@ -37,7 +37,7 @@ RandomizeIdentifiers UseTemporaryAddresses
 ```
 
 **Interpretación:**
-1. **`RandomizeIdentifiers: Enabled`:** Windows tiene deshabilitado el antiguo método EUI-64 basado en la dirección MAC. En su lugar, genera Identificadores de Interfaz (IID) opacos y persistentes por cada red a la que se conecta (**RFC 7217**), protegiendo la identidad física del hardware.
+1. **`RandomizeIdentifiers: Enabled`:** Windows tiene deshabilitado el antiguo método EUI-64 basado en la dirección MAC. En su lugar, genera Identificadores de Interfaz (IID) aleatorios y persistentes por cada red a la que se conecta (**RFC 7217**), protegiendo la identidad física del hardware.
 2. **`UseTemporaryAddresses: Enabled`:** El sistema operativo aplica las extensiones de privacidad (**RFC 4941 / RFC 8981**), creando direcciones globales temporales adicionales que caducan y se renuevan periódicamente para ocultar el rastro del equipo en el tráfico saliente hacia Internet.
 
 ---
