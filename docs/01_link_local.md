@@ -65,14 +65,9 @@ Para resolver esta ambigüedad a nivel del sistema operativo, utilizan un **Zone
 
 ---
 
-### 6. Ejemplos de configuración
+### 6. Prácticas de laboratorio
 
-#### Ejemplo 1: Windows con MAC `B0-35-9F-08-E1-48`
-- **Dirección resultante**: `fe80::4c75:ff36:5044:23c7%11`
-- **Análisis**: Si se usara EUI-64, la dirección sería `fe80::b235:9fff:fe08:e148` (invirtiendo el 7º bit de `B0` a `B2` e insertando `ff:fe`). La dirección `4c75:ff36:5044:23c7` es claramente un valor pseudo-aleatorio.
-- **Proceso de autoconfiguración**: Windows (desde Vista, y reforzado en 10/11) genera por defecto un IID aleatorio conforme al **RFC 8981** (Extensiones de Privacidad) para la dirección link-local, con el fin de evitar que la dirección MAC del dispositivo sea expuesta y rastreada en la red local. El sufijo **`%11`** es el Zone ID, indicando que esta dirección está asociada al adaptador de red que el sistema operativo ha catalogado internamente con el "Índice de Interfaz" número 11.
+1. [Comprobación de configuraciones IPv6 en Windows](./docs/practica_laboratorio_ipv6_iid_windows.md)
+2. [Comprobación de configuraciones IPv6 en Linux](./docs/practica_laboratorio_ipv6_iid_ubuntu.md)
+3. [Comparativa IPv6 Windows vs Linux](./docs/comparativa_ipv6_iid_ubuntu_vs_windows.md)
 
-#### Ejemplo 2: Linux con MAC `00:0c:29:90:a3:93`
-- **Dirección resultante**: `fe80::620e:dcc2:cfac:5f0f/64`
-- **Análisis**: Si se usara EUI-64, la dirección sería `fe80::020c:29ff:fe90:a393` (invirtiendo el 7º bit de `00` a `02` e insertando `ff:fe`). La dirección `620e:dcc2:cfac:5f0f` no guarda relación matemática directa con la MAC.
-- **Proceso de autoconfiguración**: Las distribuciones Linux modernas (especialmente las que usan `systemd`, como Ubuntu, Debian o RHEL) implementan por defecto el estándar **RFC 7217** (Identificadores de Interfaz Semánticamente Opacos) o extensiones de privacidad (**RFC 8981**) para las direcciones link-local. El sistema toma un identificador de la interfaz de red, el prefijo de red y una clave secreta del kernel, y aplica una función hash para generar un IID que parece aleatorio (`620e:dcc2...`), pero que se mantendrá estable en esa red específica. La notación **`/64`** indica explícitamente la longitud del prefijo de la subred, que es el estándar obligatorio para redes de acceso en IPv6.
