@@ -23,7 +23,7 @@ A diferencia de Linux (que permite elegir el modo por interfaz desde `/proc` o `
 ## Procedimiento Paso a Paso
 
 ### Paso 1: Consultar la política global del protocolo IPv6 en PowerShell
-Ejecuta el siguiente *cmdlet* en PowerShell para verificar si Windows tiene activada la aleatorización de identificadores de interfaz (IID) y el uso de direcciones temporales:
+Ejecutar los siguientes comandos en PowerShell para verificar si Windows tiene activada la aleatorización de identificadores de interfaz (IID) y el uso de direcciones temporales:
 
 ```powershell
 Get-NetIPv6Protocol | Select-Object RandomizeIdentifiers, UseTemporaryAddresses
