@@ -25,7 +25,7 @@ El kernel de Linux controla la generación automática de direcciones *link-loca
 ## Procedimiento Paso a Paso
 
 ### Paso 1: Consultar el modo de generación del IID en el Kernel
-Ejecuta el siguiente comando para leer directamente el parámetro de configuración IPv6 de la interfaz `wlp2s0` en el sistema de archivos virtual `/proc`:
+Ejecutar el siguiente comando para leer directamente el parámetro de configuración IPv6 de la interfaz `wlp2s0` en el sistema de archivos virtual `/proc`:
 
 ```bash
 cat /proc/sys/net/ipv6/conf/wlp2s0/addr_gen_mode
@@ -37,7 +37,7 @@ cat /proc/sys/net/ipv6/conf/wlp2s0/addr_gen_mode
 ```
 
 **Interpretación:**
-Un resultado de **`1`** (`none`) indica que el kernel **no** está generando direcciones *link-local* por sí mismo, sino que ha cedido el control total a un gestor de red en espacio de usuario (en Ubuntu Desktop, **NetworkManager**). Por lo tanto, es obligatorio auditar la configuración de `NetworkManager` para conocer el método real aplicado.
+Un resultado de **`1`** (`none`) indica que el kernel **no** está generando direcciones *link-local* por sí mismo, sino que ha cedido el control total a un gestor de red en espacio de usuario (en Ubuntu, **NetworkManager**). Por lo tanto, es obligatorio comprobar la configuración de `NetworkManager` para conocer el método real aplicado.
 
 ---
 
@@ -50,12 +50,12 @@ nmcli -t -f NAME,DEVICE connection show --active | grep wlp2s0
 
 **Salida obtenida:**
 ```text
-POCO X6 Pro 5G:wlp2s0
+Smart wifi net:wlp2s0
 ```
 
 **Interpretación:**
 * La opción `-t` (*terse*) formatea la salida en columnas separadas por dos puntos (`:`), facilitando el filtrado con `grep`.
-* El resultado confirma que la tarjeta inalámbrica `wlp2s0` opera bajo el perfil llamado **`"POCO X6 Pro 5G"`**. Todas las consultas posteriores deben apuntar exactamente a ese nombre de perfil.
+* El resultado confirma que la tarjeta inalámbrica `wlp2s0` opera bajo el perfil llamado **`"Smart wifi net"`**. Todas las consultas posteriores deben apuntar exactamente a ese nombre de perfil.
 
 ---
 
@@ -63,7 +63,7 @@ POCO X6 Pro 5G:wlp2s0
 Consulta específicamente cómo está configurado `NetworkManager` para construir los últimos 64 bits (IID) de las direcciones IPv6 en este perfil:
 
 ```bash
-nmcli -f ipv6.addr-gen-mode connection show "POCO X6 Pro 5G"
+nmcli -f ipv6.addr-gen-mode connection show "Smart wifi net"
 ```
 
 **Salida obtenida:**
@@ -73,7 +73,7 @@ ipv6.addr-gen-mode:                     stable-privacy
 
 **Interpretación:**
 El perfil utiliza el estándar **RFC 7217 (*Stable Privacy*)**. Esto significa que `NetworkManager` calcula el IID mediante un algoritmo de *hash* criptográfico que combina el prefijo de red, el nombre de la interfaz y una clave secreta local.
-* **Efecto práctico:** La dirección IPv6 no revela la dirección MAC física del equipo (a diferencia de EUI-64), pero se mantiene **constante** cada vez que el sistema se reconecta a `"POCO X6 Pro 5G"`.
+* **Efecto práctico:** La dirección IPv6 no revela la dirección MAC física del equipo (a diferencia de EUI-64), pero se mantiene **constante** cada vez que el sistema se reconecta a `"Smart wifi net"`.
 
 ---
 
@@ -81,7 +81,7 @@ El perfil utiliza el estándar **RFC 7217 (*Stable Privacy*)**. Esto significa q
 Inspecciona el bloque completo de propiedades IPv6 del perfil para verificar el método de obtención de prefijos y el manejo de direcciones temporales:
 
 ```bash
-nmcli -f ipv6 connection show "POCO X6 Pro 5G"
+nmcli -f ipv6 connection show "Smart wifi net"
 ```
 
 **Salida completa obtenida:**
