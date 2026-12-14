@@ -35,7 +35,6 @@ Get-NetIPAddress -AddressFamily IPv6 | Select-Object InterfaceAlias, IPAddress, 
 ```
 **Salida esperada**
 ```
-RandomizeIdentifiers UseTemporaryAddresses
 InterfaceAlias                IPAddress                              SuffixOrigin
 --------------                ---------                              ------------
 Ethernet                      fe80::19b3:c77e:15f2:4aae%14                   Link
