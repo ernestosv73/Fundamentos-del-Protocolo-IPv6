@@ -16,7 +16,7 @@ El proceso sigue un flujo estricto definido por los estándares de IPv6:
 
 ---
 
-### 3. Generación del Identificador de Interfaz (IID)
+### 3. Generación del Identificador de Interfaz (IID) 
 La dirección link-local tiene la estructura: `fe80::` + `0000:0000:0000` (54 bits en cero) + `IID` (64 bits).  
 El IID es la parte crítica que identifica al host en ese enlace local. Históricamente y en la actualidad, existen varios métodos para generarlo:
 
@@ -40,7 +40,7 @@ Es un método avanzado donde el IID se genera calculando un hash criptográfico 
 
 ---
 
-### 4. El Concepto de Zone ID (Scope ID)
+### 4. El Concepto de Zone ID (Scope ID) - RFC 4007 (Actualizado por RFC 7346 y 9844)
 Las direcciones link-local (`fe80::/10`) **no son enrutables** y solo tienen significado en el enlace físico o red local al que está conectada la interfaz. Si un equipo tiene múltiples interfaces (ej. Wi-Fi, Ethernet, VPN), todas tendrán una dirección que comienza con `fe80::`. 
 
 Para resolver esta ambigüedad a nivel del sistema operativo, utilizan un **Zone ID** (o Scope ID). Se representa añadiendo un signo de porcentaje (`%`) seguido de un identificador al final de la dirección:
