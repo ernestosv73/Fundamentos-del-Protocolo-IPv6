@@ -21,7 +21,8 @@ Abre **PowerShell** como administrador y ejecuta el siguiente comando para compr
 Get-NetIPv6Protocol | Select-Object RandomizeIdentifiers, UseTemporaryAddresses
 ```
 **Salida esperada**
-
+```
 RandomizeIdentifiers UseTemporaryAddresses
 -------------------- ---------------------
              Enabled               Enabled
+```
