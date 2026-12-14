@@ -8,7 +8,7 @@
 4. [Autoconfiguración de Direcciones IPv6 Global Unicast sin Estado (SLAAC)](./docs/04_slaac_global.md)
    
 ### Animaciones
-1. [Autoconfiguración de Direcciones IPv6 de enlace local](./docs/01_animacion_link_local.md)
+1. [Autoconfiguración de Direcciones IPv6 de enlace local](./docs/01_animacion_link_local.html)
 
 ### Prácticas de laboratorio
 1. [Comprobación de configuraciones IPv6](./docs/lab_01_windows.md)
