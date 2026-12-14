@@ -1,4 +1,4 @@
-# Práctica de Laboratorio: Auditoría de Métodos de Autogeneración de Direcciones IPv6 en Windows
+# Práctica de Laboratorio: Métodos de Autogeneración de Direcciones IPv6 en Windows
 
 ## Objetivo
 Determinar qué estándares utiliza la pila TCP/IP de Windows para generar sus Identificadores de Interfaz (IID) y direcciones IPv6, correlacionando la configuración global del protocolo IPv6 en PowerShell con el estado operativo reportado por el sistema.
@@ -15,7 +15,7 @@ A diferencia de Linux (que permite elegir el modo por interfaz desde `/proc` o `
 
 | Parámetro PowerShell | Valores Posibles | Estándar / Comportamiento |
 | :--- | :--- | :--- |
-| **`RandomizeIdentifiers`** | `Enabled` / `Disabled` | **`Enabled`:** Genera IID opacos y estables por red sin usar la dirección MAC (**RFC 7217** / comportamiento propietario equivalente).<br>**`Disabled`:** Utiliza el formato **EUI-64 (RFC 4291)** derivado de la dirección MAC física (inserta `ff:fe` en el centro). |
+| **`RandomizeIdentifiers`** | `Enabled` / `Disabled` | **`Enabled`:** Genera IID opacos y estables por interfaz de red sin usar la dirección MAC (**RFC 7217** / comportamiento propietario equivalente).<br>**`Disabled`:** Utiliza el formato **EUI-64 (RFC 4291)** derivado de la dirección MAC física (inserta `ff:fe` en el centro). |
 | **`UseTemporaryAddresses`** | `Enabled` / `Disabled` / `Always` | **`Enabled`:** Genera direcciones globales temporales (**RFC 4941 / RFC 8981**) que rotan periódicamente y se priorizan para conexiones salientes.<br>**`Disabled`:** Solo mantiene la dirección global base sin direcciones efímeras. |
 
 ---
