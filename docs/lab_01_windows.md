@@ -56,3 +56,9 @@ Adaptador de LAN inalámbrica Wi-Fi:
    Dirección IPv6 temporal. . . . . . : 2800:2508:11d:ba33:4ca5:33c9:7e65:b85f(Preferido)
    Vínculo: dirección IPv6 local. . . : fe80::4c75:ff36:5044:23c7%11(Preferido)
 ```
+## Preguntas de revisión
+Analiza las salidas de los comandos anteriores y responde las siguientes preguntas:
+
+1. ¿Qué mecanismos utilizó el sistema operativo para la generación de los IID observados en las direcciones?
+2. ¿Cuántas direcciones IPv6 de tipo link-local visualiza en el equipo y por qué?
+3. Para las direcciones IPv6 Global Unicast (`2800:...`), ¿cuál es la dirección que utiliza el sistema para conexiones salientes hacia Internet? ¿Cuál es la dirección utilizada para conexiones entrantes?
