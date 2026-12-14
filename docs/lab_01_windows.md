@@ -26,3 +26,20 @@ RandomizeIdentifiers UseTemporaryAddresses
 -------------------- ---------------------
              Enabled               Enabled
 ```
+### Paso 2: Inspeccionar las direcciones IPv6 y su origen
+
+En la misma consola de PowerShell, ejecuta el siguiente comando para listar todas las direcciones IPv6 asignadas a las interfaces y el origen de su sufijo (IID):
+
+```powershell
+Get-NetIPAddress -AddressFamily IPv6 | Select-Object InterfaceAlias, IPAddress, SuffixOrigin
+```
+**Salida esperada**
+```
+RandomizeIdentifiers UseTemporaryAddresses
+InterfaceAlias                IPAddress                              SuffixOrigin
+--------------                ---------                              ------------
+Ethernet                      fe80::19b3:c77e:15f2:4aae%14                   Link
+Wi-Fi                         fe80::4c75:ff36:5044:23c7%11                   Link
+Wi-Fi                         2800:2508:11d:ba33:4ca5:33c9:7e65:b85f       Random
+Wi-Fi                         2800:2508:11d:ba33:3f65:df1:5dc5:ddde          Link
+```
