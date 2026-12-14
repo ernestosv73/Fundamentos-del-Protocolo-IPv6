@@ -42,3 +42,17 @@ Wi-Fi                         fe80::4c75:ff36:5044:23c7%11                   Lin
 Wi-Fi                         2800:2508:11d:ba33:4ca5:33c9:7e65:b85f       Random
 Wi-Fi                         2800:2508:11d:ba33:3f65:df1:5dc5:ddde          Link
 ```
+### Paso 3: Validación cruzada con ipconfig
+
+Abre el Símbolo del sistema (CMD) y ejecuta el comando clásico de comprobación de configuración de red para observar cómo el sistema operativo etiqueta estas direcciones para el usuario:
+```
+ipconfig /all
+```
+**Resumen de salida esperada**
+```
+Adaptador de LAN inalámbrica Wi-Fi:
+
+   Dirección IPv6 . . . . . . . . . . : 2800:2508:11d:ba33:3f65:df1:5dc5:ddde(Preferido)
+   Dirección IPv6 temporal. . . . . . : 2800:2508:11d:ba33:4ca5:33c9:7e65:b85f(Preferido)
+   Vínculo: dirección IPv6 local. . . : fe80::4c75:ff36:5044:23c7%11(Preferido)
+```
