@@ -67,7 +67,7 @@ Para resolver esta ambigüedad a nivel del sistema operativo, utilizan un **Zone
 
 ### 6. Prácticas de laboratorio
 
-1. [Comprobación de configuraciones IPv6 en Windows](./docs/practica_laboratorio_ipv6_iid_windows.md)
-2. [Comprobación de configuraciones IPv6 en Linux](./docs/practica_laboratorio_ipv6_iid_ubuntu.md)
-3. [Comparativa IPv6 Windows vs Linux](./docs/comparativa_ipv6_iid_ubuntu_vs_windows.md)
+1. [Comprobación de configuraciones IPv6 en Windows](practica_laboratorio_ipv6_iid_windows.md)
+2. [Comprobación de configuraciones IPv6 en Linux](practica_laboratorio_ipv6_iid_ubuntu.md)
+3. [Comparativa IPv6 Windows vs Linux](comparativa_ipv6_iid_ubuntu_vs_windows.md)
 
