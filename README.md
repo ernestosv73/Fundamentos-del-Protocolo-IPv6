@@ -11,4 +11,4 @@
 1. [Autoconfiguración de Direcciones IPv6 de enlace local](./docs/01_animacion_link_local.md)
 
 ### Prácticas de laboratorio
-1. [Autoconfiguración de Direcciones IPv6 de enlace local](./docs/01_link_local.md)
+1. [Comprobación de configuraciones IPv6](./docs/lab_01_windows.md)
