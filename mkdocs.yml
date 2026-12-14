@@ -141,4 +141,6 @@ nav:
   - 📚 Animaciones:
     - 1. Autoconfig Link-Local: 01_animacion_link_local.html
   - 🧪 Laboratorios:
-    - 1. Comprobación IPv6 en Windows: lab_01_windows.md
+    - 1. Comprobación de configuraciones IPv6 en Windows: practica_laboratorio_ipv6_iid_windows.md
+    - 2. Comprobación de configuraciones IPv6 en Linux: practica_laboratorio_ipv6_iid_ubuntu.md
+    - 3. Comparativa IPv6 Windows vs Linux: comparativa_ipv6_iid_ubuntu_vs_windows.md 
