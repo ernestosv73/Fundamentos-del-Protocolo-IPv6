@@ -1,7 +1,7 @@
 # Práctica de Laboratorio: Auditoría de Métodos de Autogeneración de Direcciones IPv6 en Windows
 
 ## Objetivo
-Determinar qué estándares IETF (SLAAC, EUI-64, RFC 7217, RFC 4941/8981) utiliza la pila TCP/IP de Windows para generar sus Identificadores de Interfaz (IID) y direcciones IPv6, correlacionando la configuración global del protocolo IPv6 en PowerShell con el estado operativo reportado por el sistema.
+Determinar qué estándares utiliza la pila TCP/IP de Windows para generar sus Identificadores de Interfaz (IID) y direcciones IPv6, correlacionando la configuración global del protocolo IPv6 en PowerShell con el estado operativo reportado por el sistema.
 
 ## Entorno de Referencia
 * **Sistema Operativo:** Windows (Windows 10 / Windows 11)
