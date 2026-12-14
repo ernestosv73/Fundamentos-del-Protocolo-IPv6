@@ -6,3 +6,9 @@
 2. [Comprobación de Direcciones Duplicadas (DAD)](02_dad.md)
 3. [Detección de Prefijo de Red Anunciado por Router (Router Advertisement - RA)](03_router_advertisement.md)
 4. [Autoconfiguración de Direcciones IPv6 Global Unicast sin Estado (SLAAC)](04_slaac_global.md)
+
+### Animaciones
+1. [Autoconfiguración de Direcciones IPv6 de enlace local](01_animacion_link_local.html)
+
+### Prácticas de laboratorio
+1. [Comprobación de configuraciones IPv6](lab_01_windows.md)
