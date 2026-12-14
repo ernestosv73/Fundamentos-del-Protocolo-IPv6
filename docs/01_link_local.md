@@ -41,9 +41,9 @@ Es un método avanzado donde el IID se genera calculando un hash criptográfico 
 ---
 
 ### 4. El Concepto de Zone ID (Scope ID)
-Las direcciones link-local (`fe80::/10`) **no son enrutables** y solo tienen significado en el enlace físico (o dominio de broadcast) al que está conectada la interfaz. Si un equipo tiene múltiples interfaces (ej. Wi-Fi, Ethernet, VPN), todas tendrán una dirección que comienza con `fe80::`. 
+Las direcciones link-local (`fe80::/10`) **no son enrutables** y solo tienen significado en el enlace físico o red local al que está conectada la interfaz. Si un equipo tiene múltiples interfaces (ej. Wi-Fi, Ethernet, VPN), todas tendrán una dirección que comienza con `fe80::`. 
 
-Para resolver esta ambigüedad a nivel del sistema operativo, Windows y macOS (y Linux) utilizan un **Zone ID** (o Scope ID). Se representa añadiendo un signo de porcentaje (`%`) seguido de un identificador al final de la dirección:
+Para resolver esta ambigüedad a nivel del sistema operativo, utilizan un **Zone ID** (o Scope ID). Se representa añadiendo un signo de porcentaje (`%`) seguido de un identificador al final de la dirección:
 
 - **Windows**: Usa el *Índice de Interfaz* (Interface Index), un número entero asignado por el sistema (ej. `%11`, `%15`). Se puede ver con el comando `netsh interface ipv6 show interfaces`.
 - **macOS / Linux**: Usan preferentemente el *Nombre de la Interfaz* (ej. `%en0`, `%eth0`, `%wlan0`), aunque también aceptan el índice numérico.
