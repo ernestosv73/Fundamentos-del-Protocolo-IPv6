@@ -1,13 +1,13 @@
 # Estudio Comparativo de Laboratorio: Autogeneración de Direcciones IPv6 (Ubuntu Linux vs. Windows)
 
 ## Objetivo
-Comparar de forma unificada cómo dos sistemas operativos modernos —**Ubuntu 22.04.5 LTS** y **Windows**— implementan los estándares IETF para la autoconfiguración de direcciones IPv6 (**SLAAC**, **RFC 7217** y **RFC 4941 / 8981**) al conectarse a una misma red inalámbrica (`2800:2508:11d:ba33::/64`), contrastando su arquitectura interna, herramientas de auditoría y resultados operativos.
+Comparar de forma unificada cómo dos sistemas operativos —**Ubuntu 22.04.5 LTS** y **Windows 10**— implementan los estándares IETF para la autoconfiguración de direcciones IPv6 (**SLAAC**, **RFC 7217** y **RFC 4941 / 8981**) al conectarse a una misma red inalámbrica (`2800:2508:11d:ba33::/64`), contrastando su arquitectura interna, herramientas de comprobación y resultados operativos.
 
 ---
 
 ## 1. Arquitectura y Control de Generación de IID
 
-Aunque ambos sistemas operan bajo los mismos estándares abiertos del IETF, difieren en dónde reside el control de la pila IPv6 y en la granularidad con la que aplican sus políticas:
+Aunque ambos sistemas operan bajo los mismos estándares, difieren en dónde reside el control de la pila IPv6 y en la granularidad con la que aplican sus políticas:
 
 | Dimensión | Ubuntu 22.04.5 LTS | Windows (10 / 11) |
 | :--- | :--- | :--- |
@@ -18,14 +18,14 @@ Aunque ambos sistemas operan bajo los mismos estándares abiertos del IETF, difi
 
 ---
 
-## 2. Equivalencia de Comandos de Auditoría
+## 2. Equivalencia de Comandos de Comprobación
 
 Para auditar el comportamiento de IPv6 en ambos entornos, cada herramienta cumple un rol equivalente dentro de la metodología de diagnóstico:
 
-| Fase de Auditoría | Ubuntu Linux (`bash`) | Windows (`PowerShell` / `CMD`) |
+| Fase de Comprobación | Ubuntu Linux (`bash`) | Windows (`PowerShell` / `CMD`) |
 | :--- | :--- | :--- |
 | **1. Verificar política de generación IID** | `cat /proc/sys/net/ipv6/conf/wlp2s0/addr_gen_mode`<br>`nmcli -f ipv6.addr-gen-mode connection show "<PERFIL>"` | `Get-NetIPv6Protocol \| Select-Object RandomizeIdentifiers, UseTemporaryAddresses` |
-| **2. Auditar SLAAC y privacidad temporal** | `nmcli -f ipv6 connection show "<PERFIL>"` | `Get-NetIPv6Protocol` (propiedades `UseTemporaryAddresses` y `MaxTemporaryAddresses`) |
+| **2. Comprobar SLAAC y privacidad temporal** | `nmcli -f ipv6 connection show "<PERFIL>"` | `Get-NetIPv6Protocol` (propiedades `UseTemporaryAddresses` y `MaxTemporaryAddresses`) |
 | **3. Inspeccionar direcciones y origen** | `ip -6 addr show dev wlp2s0` | `Get-NetIPAddress -AddressFamily IPv6 \| Select-Object InterfaceAlias, IPAddress, SuffixOrigin`<br>`ipconfig /all` |
 
 ---
