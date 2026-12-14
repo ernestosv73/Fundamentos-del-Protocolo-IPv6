@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoconfiguración Link-Local IPv6</title>
+<style>
+  :root{
+    --bg:#ffffff; --text:#1a202c; --mute:#64748b;
+    --primary:#3b82f6; --success:#10b981; --warning:#f59e0b; --danger:#ef4444;
+    --card:#f8fafc; --border:#e2e8f0;
+    --router:#1e40af; --switch:#0f766e; --host:#475569; --host-active:#3b82f6;
+    --port:#5eead4; --packet:#f59e0b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:14px}
+  .container{max-width:1100px;margin:0 auto}
+  h1{font-size:1.3rem;font-weight:700}
+  .subtitle{color:var(--mute);font-size:.85rem;margin:3px 0 12px}
+  .topology{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:8px;position:relative}
+  .status-badge{position:absolute;top:12px;right:12px;background:var(--card);border:1px solid var(--border);padding:5px 12px;border-radius:20px;font-size:.8rem;font-weight:600;color:var(--mute);z-index:2}
+  .status-badge.running{background:#dbeafe;color:var(--primary);border-color:var(--primary)}
+  .status-badge.done{background:#d1fae5;color:var(--success);border-color:var(--success)}
+  svg{width:100%;height:auto;max-height:50vh;display:block}
+
+  .device-router{fill:var(--router)}
+  .device-switch{fill:var(--switch)}
+  .device-host{fill:var(--host);transition:fill .4s ease}
+  .device-host.active{fill:var(--host-active)}
+  .device-host.success{fill:var(--success)}
+  .port{fill:var(--port);stroke:var(--switch);stroke-width:1}
+  .link{stroke:var(--border);stroke-width:2;fill:none}
+  .link.active{stroke:var(--primary);stroke-width:3;stroke-dasharray:6 4;animation:dash 1s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-10}}
+  .packet{fill:var(--packet);opacity:0;stroke:#b45309;stroke-width:1.5}
+  .packet.visible{opacity:1}
+  .lbl{font-size:13px;font-weight:700;fill:var(--text);text-anchor:middle}
+  .whit{fill:#fff}
+  .hname{font-size:12px;font-weight:600;fill:var(--text);text-anchor:middle}
+  .info text{font-size:12.5px;text-anchor:middle;font-family:"Fira Code",Consolas,monospace}
+  .info .k{fill:var(--mute);font-family:system-ui,sans-serif;font-weight:600;font-size:11.5px}
+  .info .v{fill:var(--primary);font-weight:700;font-size:13px}
+  .info .warn{fill:var(--danger);font-weight:700;font-size:12px}
+  .info .ok{fill:var(--success);font-weight:700;font-size:12.5px}
+  .info .final{fill:var(--text);font-weight:700;font-size:11.5px}
+
+  .bar{margin-top:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+  .dots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .dot{width:42px;height:42px;border-radius:50%;background:var(--border);color:var(--mute);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;cursor:pointer;transition:all .25s ease;border:2px solid transparent}
+  .dot:hover{transform:scale(1.08)}
+  .dot.active{background:var(--primary);color:#fff;transform:scale(1.12)}
+  .dot.done{background:var(--success);color:#fff}
+  .stepinfo{text-align:center}
+  .stepinfo .t{font-size:1.05rem;font-weight:700;color:var(--primary)}
+  .stepinfo .d{font-size:.88rem;color:var(--text);margin-top:4px;line-height:1.5}
+  .controls{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .btn{background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:.85rem;cursor:pointer;transition:background .2s}
+  .btn:hover{background:#2563eb}
+  .btn:disabled{background:var(--border);color:var(--mute);cursor:not-allowed}
+  .btn-sec{background:#fff;color:var(--text);border:1px solid var(--border)}
+  .btn-sec:hover{background:var(--card)}
+  .spd{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mute)}
+  .spd input{width:90px;accent-color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🔧 Autoconfiguración de Dirección Link-Local IPv6</h1>
+  <p class="subtitle">Topología base: Router → Switch (puerto dedicado por host) → 5 Hosts · Haz clic en un paso para visualizar el evento</p>
+
+  <div class="topology">
+    <div class="status-badge" id="statusBadge">Listo para iniciar</div>
+    <svg viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg">
+      <!-- Links router-switch y switch-hosts -->
+      <line class="link" id="link-rs" x1="480" y1="66" x2="480" y2="115"/>
+      <line class="link" id="link-s1" x1="432" y1="153" x2="110" y2="200"/>
+      <line class="link" id="link-s2" x1="456" y1="153" x2="300" y2="200"/>
+      <line class="link" id="link-s3" x1="480" y1="153" x2="480" y2="200"/>
+      <line class="link" id="link-s4" x1="504" y1="153" x2="660" y2="200"/>
+      <line class="link" id="link-s5" x1="528" y1="153" x2="850" y2="200"/>
+
+      <!-- Router -->
+      <circle cx="480" cy="42" r="24" class="device-router"/>
+      <text x="480" y="47" class="lbl whit">R1</text>
+      <text x="480" y="14" class="hname">Router</text>
+
+      <!-- Switch -->
+      <rect x="420" y="115" width="120" height="38" rx="6" class="device-switch"/>
+      <text x="480" y="139" class="lbl whit">SW1</text>
+      <!-- Puertos individuales -->
+      <rect class="port" x="427" y="153" width="10" height="6"/>
+      <rect class="port" x="451" y="153" width="10" height="6"/>
+      <rect class="port" x="475" y="153" width="10" height="6"/>
+      <rect class="port" x="499" y="153" width="10" height="6"/>
+      <rect class="port" x="523" y="153" width="10" height="6"/>
+
+      <!-- Hosts -->
+      <g id="host1"><rect x="75" y="200" width="70" height="45" rx="6" class="device-host"/>
+        <text x="110" y="227" class="lbl whit">H1</text><text x="110" y="258" class="hname">Windows</text></g>
+      <g id="host2"><rect x="265" y="200" width="70" height="45" rx="6" class="device-host"/>
+        <text x="300" y="227" class="lbl whit">H2</text><text x="300" y="258" class="hname">Linux</text></g>
+      <g id="host3"><rect x="445" y="200" width="70" height="45" rx="6" class="device-host"/>
+        <text x="480" y="227" class="lbl whit">H3</text><text x="480" y="258" class="hname">Vecino</text></g>
+      <g id="host4"><rect x="625" y="200" width="70" height="45" rx="6" class="device-host"/>
+        <text x="660" y="227" class="lbl whit">H4</text><text x="660" y="258" class="hname">Vecino</text></g>
+      <g id="host5"><rect x="815" y="200" width="70" height="45" rx="6" class="device-host"/>
+        <text x="850" y="227" class="lbl whit">H5</text><text x="850" y="258" class="hname">Vecino</text></g>
+
+      <!-- Paquete NS (Rectángulo) -->
+      <rect id="pkt" class="packet" x="0" y="0" width="36" height="22" rx="4"/>
+      <text id="pktLbl" x="0" y="0" class="lbl" style="font-size:11px;fill:var(--packet);opacity:0">NS</text>
+
+      <!-- Capas de información por host -->
+      <g id="infoH1" class="info"></g>
+      <g id="infoH2" class="info"></g>
+      <g id="infoVec" class="info"></g>
+    </svg>
+  </div>
+
+  <div class="bar">
+    <div class="dots" id="dots"></div>
+    <div class="stepinfo">
+      <div class="t" id="stepTitle">Paso 1: Inicialización</div>
+      <div class="d" id="stepDesc">La interfaz se activa (UP) con soporte IPv6.</div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="btnPlay">▶ Reproducir</button>
+      <button class="btn btn-sec" id="btnPrev" disabled>◀</button>
+      <button class="btn btn-sec" id="btnNext">▶</button>
+      <button class="btn btn-sec" id="btnReset">↺</button>
+      <div class="spd"><span>Velocidad</span><input type="range" id="spd" min="0.5" max="3" step="0.5" value="1"><span id="spdVal">1.0×</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const steps=[
+ {t:"Paso 1 · Inicialización de la Interfaz", d:"El SO detecta que la interfaz está UP con soporte IPv6. El host está listo para autoconfigurarse."},
+ {t:"Paso 2 · Generación del IID", d:"Cada host genera un IID de 64 bits por un método de privacidad. La MAC NO interviene en el cálculo."},
+ {t:"Paso 3 · Ensamblaje de la Dirección Tentativa", d:"Se combina prefijo fe80:: + IID + Scope ID. La dirección queda en estado TENTATIVO."},
+ {t:"Paso 4 · DAD (Neighbor Solicitation)", d:"H1 (Windows) envía un NS con origen :: hacia la multicast de nodo solicitado. La entrega a los vecinos depende del switch (MLD Snooping)."},
+ {t:"Paso 5 · Asignación Final", d:"Ningún vecino responde con NA. La dirección pasa de tentativa a VÁLIDA."}
+];
+const H1={iid:"4c75:ff36:5044:23c7",scope:"%11",full:"fe80::4c75:ff36:5044:23c7%11",sol:"FF02::1:FF44:23C7"};
+const H2={iid:"620e:dcc2:cfac:5f0f",scope:"%en0",full:"fe80::620e:dcc2:cfac:5f0f%en0",sol:"FF02::1:FFAC:5F0F"};
+const POS={H1:110,H2:300,H3:480,H4:660,H5:850};
+let cur=0,playing=false,timer=null,speed=1,raf=null;
+
+const $=id=>document.getElementById(id);
+const dots=$("dots");
+steps.forEach((s,i)=>{const d=document.createElement("div");d.className="dot";d.textContent=i+1;d.title=s.t;d.onclick=()=>{stop();go(i)};dots.appendChild(d)});
+
+function clearHL(){document.querySelectorAll(".device-host").forEach(h=>h.classList.remove("active","success"));document.querySelectorAll(".link").forEach(l=>l.classList.remove("active"));$("pkt").classList.remove("visible");$("pktLbl").style.opacity=0;$("infoH1").innerHTML="";$("infoH2").innerHTML="";$("infoVec").innerHTML="";if(raf)cancelAnimationFrame(raf)}
+function T(x,y,cls,txt){return `<text x="${x}" y="${y}" class="${cls}">${txt}</text>`}
+
+function render(){
+  const s=steps[cur];
+  $("stepTitle").textContent=s.t;
+  $("stepDesc").textContent=s.d;
+  [...dots.children].forEach((d,i)=>{d.classList.toggle("active",i===cur);d.classList.toggle("done",i<cur)});
+  $("btnPrev").disabled=cur===0;$("btnNext").disabled=cur===steps.length-1;
+  const b=$("statusBadge");
+  if(cur===0){b.textContent="Paso 1 de 5";b.className="status-badge"}
+  else if(cur===steps.length-1){b.textContent="✓ Completado";b.className="status-badge done"}
+  else{b.textContent=`Paso ${cur+1} de 5`;b.className="status-badge running"}
+  clearHL();act();
+}
+
+function act(){
+  switch(cur){
+    case 0: $("host1").querySelector(".device-host").classList.add("active");
+            $("host2").querySelector(".device-host").classList.add("active");
+            $("link-s1").classList.add("active");$("link-s2").classList.add("active");break;
+    case 1: $("host1").querySelector(".device-host").classList.add("active");
+            $("host2").querySelector(".device-host").classList.add("active");
+            $("infoH1").innerHTML=T(POS.H1,278,"k","Método:")+T(POS.H1,294,"v","pseudo-aleatorio")+T(POS.H1,314,"k","IID generada por el sistema =")+T(POS.H1,332,"v",H1.iid)+T(POS.H1,352,"warn","la MAC NO interviene");
+            $("infoH2").innerHTML=T(POS.H2,278,"k","Método:")+T(POS.H2,294,"v","pseudo-aleatorio")+T(POS.H2,314,"k","IID generada por el sistema =")+T(POS.H2,332,"v",H2.iid)+T(POS.H2,352,"warn","la MAC NO interviene");break;
+    case 2: $("host1").querySelector(".device-host").classList.add("active");
+            $("host2").querySelector(".device-host").classList.add("active");
+            $("infoH1").innerHTML=T(POS.H1,278,"k","fe80:: + IID + Scope")+T(POS.H1,294,"v",H1.iid)+T(POS.H1,310,"v",H1.scope)+T(POS.H1,328,"final",H1.full)+T(POS.H1,346,"k","estado: TENTATIVA");
+            $("infoH2").innerHTML=T(POS.H2,278,"k","fe80:: + IID + Scope")+T(POS.H2,294,"v",H2.iid)+T(POS.H2,310,"v",H2.scope)+T(POS.H2,328,"final",H2.full)+T(POS.H2,346,"k","estado: TENTATIVA");break;
+    case 3: $("host1").querySelector(".device-host").classList.add("active");
+            $("infoH1").innerHTML=T(POS.H1,278,"k","→ NS enviado")+T(POS.H1,294,"v","Origen: ::")+T(POS.H1,310,"v","Destino:")+T(POS.H1,326,"v",H1.sol);
+            $("link-s1").classList.add("active");
+            animateNS();break;
+    case 4: $("host1").querySelector(".device-host").classList.add("success");
+            $("host2").querySelector(".device-host").classList.add("success");
+            $("infoH1").innerHTML=T(POS.H1,278,"ok","✓ Sin NA → única")+T(POS.H1,296,"k","estado: VÁLIDA")+T(POS.H1,314,"final",H1.full);
+            $("infoH2").innerHTML=T(POS.H2,278,"ok","✓ Sin NA → única")+T(POS.H2,296,"k","estado: VÁLIDA")+T(POS.H2,314,"final",H2.full);
+            $("infoVec").innerHTML=T(POS.H3,278,"k","sin NA")+T(POS.H4,278,"k","sin NA")+T(POS.H5,278,"k","sin NA");break;
+  }
+}
+
+// NS viaja SOLO de H1 al switch
+function animateNS(){
+  const p=$("pkt"), l=$("pktLbl");
+  const a=POS.H1, b=222, c=480, d=134; // H1 -> SW
+  const w=36, h=22; // Dimensiones del rectángulo
+  
+  // Posición inicial (centrada en H1)
+  p.setAttribute("x", a - w/2); p.setAttribute("y", b - h/2);
+  p.classList.add("visible");
+  l.setAttribute("x", a); l.setAttribute("y", b + 4); l.style.opacity=1;
+  
+  const dur=900/speed, t0=performance.now();
+  (function f(t){
+    const pr=Math.min((t-t0)/dur,1);
+    const x=a+(c-a)*pr, y=b+(d-b)*pr;
+    // Actualizar posición del rectángulo y su etiqueta
+    p.setAttribute("x", x - w/2); p.setAttribute("y", y - h/2);
+    l.setAttribute("x", x); l.setAttribute("y", y + 4);
+    if(pr<1){raf=requestAnimationFrame(f)}
+    else{setTimeout(()=>{p.classList.remove("visible");l.style.opacity=0},400)}
+  })(t0);
+}
+
+function go(i){cur=i;render()}
+function stop(){playing=false;clearInterval(timer);$("btnPlay").textContent="▶ Reproducir"}
+$("btnPlay").onclick=()=>{if(playing){stop();return}if(cur>=steps.length-1)cur=0;playing=true;$("btnPlay").textContent="⏸ Pausar";timer=setInterval(()=>{if(cur<steps.length-1){cur++;render()}else stop()},3400/speed)};
+$("btnNext").onclick=()=>{stop();if(cur<steps.length-1)go(cur+1)};
+$("btnPrev").onclick=()=>{stop();if(cur>0)go(cur-1)};
+$("btnReset").onclick=()=>{stop();go(0)};
+$("spd").oninput=e=>{speed=+e.target.value;$("spdVal").textContent=speed.toFixed(1)+"×";if(playing){clearInterval(timer);timer=setInterval(()=>{if(cur<steps.length-1){cur++;render()}else stop()},3400/speed)}};
+render();
+</script>
+</body>
+</html>
