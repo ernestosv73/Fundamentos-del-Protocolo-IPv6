@@ -83,7 +83,6 @@ eth1
 	link  33:33:ff:ee:e1:ec
 	link  33:33:ff:f7:f1:27
 	link  33:33:ff:55:a1:3a
-	inet  224.0.0.1
 	inet6 ff02::1:ff55:a13a
 	inet6 ff02::1:fff7:f127
 	inet6 ff02::1:ffee:e1ec
