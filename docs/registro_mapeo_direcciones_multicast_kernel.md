@@ -44,7 +44,7 @@ Para transmitir paquetes IPv6 multicast sobre redes Ethernet (IEEE 802.3), el **
 * **Los 16 bits más significativos (dos primeros octetos)** se fijan al valor hexadecimal **`33:33`**.
 * **Los 32 bits menos significativos (últimos cuatro octetos)** se copian directamente de los **32 bits de menor orden** de la dirección IPv6 multicast de destino.
 
-              **MAC multicast = **`33:33:YY:YY:YY:YY**
+              **MAC multicast = 33:33:YY:YY:YY:YY**
 
 #### Actualizaciones Normativas al RFC 2464
 El comportamiento definido originalmente en el **RFC 2464** ha sido complementado y actualizado por estándares posteriores que refinan el funcionamiento de la interfaz y el registro de direcciones:
