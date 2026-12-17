@@ -30,9 +30,8 @@ El **RFC 4291** (Sección 2.7.1) y el **RFC 4861** (*Neighbor Discovery for IP v
 3. **Dirección Multicast de Nodo Solicitado (*Solicited-Node Multicast Address*):**
    * Definida en el **RFC 4291** (Sección 2.7.1) y utilizada intensivamente por **RFC 4861** (resolución de direcciones mediante *Neighbor Solicitation*) y **RFC 4862** (DAD).
    * Se construye tomando el prefijo fijo de 104 bits **`ff02::1:ff00:0/104`** y concatenando los **24 bits menos significativos (extremo derecho)** de cada dirección unicast o anycast configurada en la interfaz:
-
-               **solicited-node multicast address  = ff02::1:ffXX:XXXX**
-
+               **solicited-node multicast address =`FF02::1:FFXX:XXXX`**  
+               
 Este mecanismo reemplaza el tráfico broadcast de IPv4 (ARP), permitiendo que solo aquellos nodos cuyas direcciones compartan los últimos 24 bits procesen las consultas de vecinos o sondas DAD.
 
 ---
@@ -44,7 +43,8 @@ Para transmitir paquetes IPv6 multicast sobre redes Ethernet (IEEE 802.3), el **
 * **Los 16 bits más significativos (dos primeros octetos)** se fijan al valor hexadecimal **`33:33`**.
 * **Los 32 bits menos significativos (últimos cuatro octetos)** se copian directamente de los **32 bits de menor orden** de la dirección IPv6 multicast de destino.
 
-              **MAC multicast = 33:33:YY:YY:YY:YY**
+  **MAC multicast address =`33:33:YY:YY:YY:YY`**
+                             
 
 #### Actualizaciones Normativas al RFC 2464
 El comportamiento definido originalmente en el **RFC 2464** ha sido complementado y actualizado por estándares posteriores que refinan el funcionamiento de la interfaz y el registro de direcciones:
