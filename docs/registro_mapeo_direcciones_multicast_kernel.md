@@ -58,7 +58,7 @@ El comportamiento definido originalmente en el **RFC 2464** ha sido complementad
 
 El orden estricto de operaciones que ejecuta el sistema operativo antes de emitir tráfico en el enlace es el siguiente:
 
-1. **Programación del filtro de hardware (Capa 2):** El controlador de red (*driver*) actualiza la tabla de filtrado multicast del controlador Ethernet (NIC) añadiendo la dirección MAC `33:33:xx:xx:xx:xx`. Sin este paso previo, la tarjeta descartaría en silicio cualquier trama entrante cuya MAC destino no coincidiera con su dirección física *unicast* o con `ff:ff:ff:ff:ff:ff`, sin generar interrupciones hacia la CPU.
+1. **Programación del filtro de hardware (Capa 2):** El controlador de red (*driver*) actualiza la tabla de filtrado multicast del controlador Ethernet (NIC) añadiendo la dirección MAC `33:33:xx:xx:xx:xx`. Sin este paso previo, el adaptador de red descartaría a nivel de hardware cualquier trama entrante cuya MAC destino no coincidiera con su dirección física *unicast*.
 2. **Registro en la pila de protocolo (Capa 3):** El kernel incorpora la dirección IPv6 multicast correspondiente en la lista de membresías activas de la interfaz (visible mediante `ip maddr show`).
 3. **Emisión de señalización de red:** Una vez garantizada la recepción en hardware y software:
    * Se transmite el mensaje **MLDv2 Listener Report** (RFC 3810) hacia `ff02::16` (`33:33:00:00:00:16`) para informar a switches con *MLD Snooping* (RFC 4541) y routers multicast.
