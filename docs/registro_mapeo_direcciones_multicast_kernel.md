@@ -100,7 +100,7 @@ eth1
 | `2001:db8:100:0:3c2d:6d69:3655:a13a` *(Global)* | `inet6 ff02::1:ff55:a13a` | `link 33:33:ff:55:a1:3a` | **RFC 4291 / 2464:** Grupo *Solicited-Node* derivado de los últimos 24 bits (`55:a1:3a`). |
 | *(Suscripción obligatoria de interfaz)* | `inet6 ff02::1` | `link 33:33:00:00:00:01` | **RFC 4291:** *All-Nodes Link-Local* (recepción de *Router Advertisements* y NA multicast). |
 | *(Suscripción interna de nodo)* | `inet6 ff01::1` | *(Sin registro MAC externo)* | **RFC 4291:** *All-Nodes Interface-Local* (alcance restringido al propio host). |
-| *(Compatibilidad IPv4 activa)* | `inet 224.0.0.1` | `link 01:00:5e:00:00:01` | **RFC 1112:** *All-Systems* IPv4 (prefijo MAC `01:00:5e` + últimos 23 bits de `224.0.0.1`). |
+
 
 ### Propiedades Dinámicas del Registro
 
