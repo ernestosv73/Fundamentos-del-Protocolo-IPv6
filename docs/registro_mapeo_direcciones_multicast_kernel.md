@@ -54,22 +54,6 @@ El comportamiento definido originalmente en el **RFC 2464** ha sido complementad
 
 ---
 
-### 3. Direcciones Multicast Basadas en Prefijos Unicast (RFC 3306)
-
-El **RFC 3306** (*Unicast-Prefix-based IPv6 Multicast Addresses*) extiende el esquema del RFC 4291 definiendo un formato estándar para asignar grupos multicast dinámicos o específicos vinculados a un prefijo unicast asignado a la red, sin requerir autoridades centrales de asignación de grupos.
-
-Su estructura de 128 bits incorpora:
-* **Prefijo `ff` (8 bits)** y **Flags (4 bits):** Donde el bit `P` (*Prefix flag*, bit 3 de los flags, valor `3` en hexadecimal, por ejemplo `ff3x::/12`) indica que la dirección multicast se basa en un prefijo unicast.
-* **Scope (4 bits):** Alcance del grupo multicast.
-* **Campo Reservado (8 bits)** y **Plen (8 bits):** Longitud del prefijo unicast embebido (hasta 64 bits).
-* **Network Prefix (64 bits):** El prefijo de red unicast del sitio o enlace.
-* **Group ID (32 bits):** Identificador único de grupo de 32 bits.
-
-**Impacto en el mapeo de Capa 2 (RFC 3306 + RFC 2464 / RFC 6085):**
-Dado que el **Group ID** en el RFC 3306 ocupa exactamente los **32 bits menos significativos** de la dirección IPv6 multicast, al aplicar la regla de mapeo Ethernet (`33:33` + últimos 32 bits), el identificador de grupo de 32 bits se traslada íntegramente a la dirección MAC multicast registrada en el adaptador de red, evitando colisiones de Capa 2 entre distintos grupos asignados bajo el mismo prefijo.
-
----
-
 ## Ciclo de Ejecución en el Kernel y Filtrado en Hardware (NIC)
 
 El orden estricto de operaciones que ejecuta el sistema operativo antes de emitir tráfico en el enlace es el siguiente:
