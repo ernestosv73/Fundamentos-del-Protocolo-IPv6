@@ -2,9 +2,9 @@
 
 ## Introducción
 
-El registro de las direcciones multicast (`ip maddr`) ocurre **antes** de que comiencen los procesos de **DAD (*Duplicate Address Detection*)** y **MLD Listener Report**, ya que constituyen un prerrequisito indispensable para que ambos protocolos funcionen. Si el adaptador de red no estuviera previamente instruido para aceptar tramas dirigidas a estos grupos en hardware, descartaría silenciosamente las respuestas de otros nodos antes de que la pila de red pudiera procesarlas.
+El registro de las direcciones multicast (`ip maddr`) ocurre antes de que comiencen los procesos de DAD (*Duplicate Address Detection*) y MLD Listener Report, ya que constituyen un prerrequisito indispensable para que ambos protocolos funcionen. Si el adaptador de red no estuviera previamente instruido para aceptar tramas dirigidas a estos grupos en hardware, descartaría silenciosamente las respuestas de otros nodos antes de que la pila de red pudiera procesarlas.
 
-Durante la inicialización de la interfaz y la asignación de direcciones unicast, el kernel registra de forma coordinada tanto a **nivel de enlace (Capa 2)** como a **nivel de red (Capa 3)** las direcciones MAC multicast en el filtro de la tarjeta de red (NIC) y las direcciones IPv6 multicast base —incluyendo los grupos de **todos los nodos** (`ff02::1`, `ff01::1`), **todos los routers** (en caso de nodos configurados con reenvío IPv6 activo, `ff02::2`) y los grupos de **nodo solicitado** (*Solicited-Node*)— preparando el sistema para la operación de los protocolos de descubrimiento y gestión de membresía.
+Durante la inicialización de la interfaz y la asignación de direcciones unicast, el kernel registra de forma coordinada tanto a nivel de enlace (Capa 2) como a nivel de red (Capa 3) las direcciones MAC multicast en el filtro de la tarjeta de red (NIC) y las direcciones IPv6 multicast base —incluyendo los grupos de todos los nodos (`ff02::1`, `ff01::1`), todos los routers (en caso de nodos configurados con reenvío IPv6 activo, `ff02::2`) y los grupos de nodo solicitado (*Solicited-Node*)— preparando el sistema para la operación de los protocolos de descubrimiento y gestión de membresía.
 
 ---
 
