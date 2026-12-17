@@ -3,9 +3,10 @@
 
 ### Tabla de contenidos
 1. [Autoconfiguración de Direcciones IPv6 de enlace local](01_link_local.md)
-2. [Comprobación de Direcciones Duplicadas (DAD)](02_dad.md)
-3. [Detección de Prefijo de Red Anunciado por Router (Router Advertisement - RA)](03_router_advertisement.md)
-4. [Autoconfiguración de Direcciones IPv6 Global Unicast sin Estado (SLAAC)](04_slaac_global.md)
+2. [Registro y mapeo de direcciones multicast a nivel del kernel](registro_mapeo_direcciones_multicast_kernel.md)
+3. [Comprobación de Direcciones Duplicadas (DAD)](02_dad.md)
+4. [Detección de Prefijo de Red Anunciado por Router (Router Advertisement - RA)](03_router_advertisement.md)
+5. [Autoconfiguración de Direcciones IPv6 Global Unicast sin Estado (SLAAC)](04_slaac_global.md)
 
 ### Animaciones
 1. [Autoconfiguración de Direcciones IPv6 de enlace local](01_animacion_link_local.html)
