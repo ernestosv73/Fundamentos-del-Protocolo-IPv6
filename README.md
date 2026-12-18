@@ -10,6 +10,7 @@
    
 ### Animaciones
 1. [Autoconfiguración de Direcciones IPv6 de enlace local](./docs/01_animacion_link_local.html)
+2. [Autoconfiguración de Direcciones IPv6 global unicast](./docs/slaac_ipv6_gua.html)
 
 ### Prácticas de laboratorio
 1. [Comprobación de configuraciones IPv6 en Windows](./docs/practica_laboratorio_ipv6_iid_windows.md)
