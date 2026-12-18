@@ -60,6 +60,15 @@
   .info .r1-note{fill:#b91c1c;font-family:system-ui,sans-serif;font-weight:700;font-size:15px;text-anchor:start}
   .wait-bg{fill:var(--border)}
   .wait-bar{fill:var(--warning)}
+  /* Concatenación prefijo + IID (paso 3) */
+  .cat-panel{fill:#f8fafc;stroke:#94a3b8;stroke-width:1.5}
+  .info .cat-phase{fill:#1d4ed8;font-family:system-ui,sans-serif;font-size:17px;font-weight:700;text-anchor:start}
+  .info .cat-head{fill:var(--mute);font-family:system-ui,sans-serif;font-size:14px;font-weight:600;text-anchor:start}
+  .cat-pre rect{fill:#ede9fe;stroke:#7c3aed;stroke-width:2} .cat-iid rect{fill:#dbeafe;stroke:var(--primary);stroke-width:2}
+  .info .cat-v{font-size:17px;font-weight:700;text-anchor:start}
+  .cat-pre .cat-v{fill:#5b21b6} .cat-iid .cat-v{fill:#1d4ed8}
+  .info .cat-op{font-family:system-ui,sans-serif;font-size:24px;font-weight:700}
+  .tent rect{fill:#fef3c7;stroke:var(--warning)} .info .tent text{fill:#92400e;font-family:system-ui,sans-serif;font-size:14px;font-weight:700}
   .filter-box{fill:#fef2f2;stroke:var(--danger);stroke-width:1.5}
   .info .filter-txt{fill:#b91c1c;font-family:system-ui,sans-serif;font-weight:700;font-size:17px}
   .cmp-box{fill:#0f172a;stroke:var(--danger);stroke-width:1.5}
@@ -171,15 +180,15 @@
 const steps=[
  {t:"Paso 1 · Inicialización", d:"El escenario de red supone que H2, H3 y H4 ya ejecutaron MLDv2 y NS DAD, con sus direcciones IPv6 link-local en estado preferred."},
  {t:"Paso 2 · Generación del IID", d:"H1 genera un IID de 64 bits mediante método de privacidad (pseudo-aleatorio). La MAC no interviene."},
- {t:"Paso 3 · Dirección Tentativa", d:"H1 ensambla fe80:: + IID = fe80::c6d:7e04:b678:64f5. La dirección queda en estado TENTATIVO."},
- {t:"Paso 4 · DAD: NS Multicast", d:"H1 se suscribe a ff02::1 y a ff02::1:ff78:64f5 y recién entonces envía el NS a ese grupo Solicited-Node. SW1 lo reenvía por todos los puertos, salvo el de origen. R1, H2, H3 y H4 no tienen suscripto el grupo."},
- {t:"Paso 5 · Dirección Válida", d:"H1 espera RetransTimer (1 s por defecto). Sin NA recibido, fe80::c6d:7e04:b678:64f5 deja de ser tentativa y queda VÁLIDA, en estado preferred."}
+ {t:"Paso 3 · Dirección Tentativa", d:"H1 concatena el prefijo fe80::/64 con el IID generado: fe80::d96c:5c22:a9bc:311a. La dirección queda en estado TENTATIVO."},
+ {t:"Paso 4 · DAD: NS Multicast", d:"H1 se suscribe a ff02::1 y a ff02::1:ffbc:311a y recién entonces envía el NS a ese grupo Solicited-Node. SW1 lo reenvía por todos los puertos, salvo el de origen. R1, H2, H3 y H4 no tienen suscripto el grupo."},
+ {t:"Paso 5 · Dirección Válida", d:"H1 espera RetransTimer (1 s por defecto). Sin NA recibido, fe80::d96c:5c22:a9bc:311a deja de ser tentativa y queda VÁLIDA, en estado preferred."}
 ];
 
-const H1={iid:"c6d:7e04:b678:64f5",full:"fe80::c6d:7e04:b678:64f5",addr:"fe80::c6d:7e04:b678:64f5",sol:"ff02::1:ff78:64f5",solMAC:"33:33:ff:78:64:f5"};
-const H2={addr:"fe80::2c90:e82e:644c:408b",sol:"ff02::1:ff4c:408b",solMAC:"33:33:ff:4c:40:8b"};
-const H3={addr:"fe80::a6b5:1110:7089:a9b0",sol:"ff02::1:ff89:a9b0",solMAC:"33:33:ff:89:a9:b0"};
-const H4={addr:"fe80::f8a9:4df4:8ba:7136",sol:"ff02::1:ffba:7136",solMAC:"33:33:ff:ba:71:36"};
+const H1={iid:"d96c:5c22:a9bc:311a",full:"fe80::d96c:5c22:a9bc:311a",addr:"fe80::d96c:5c22:a9bc:311a",sol:"ff02::1:ffbc:311a",solMAC:"33:33:ff:bc:31:1a"};
+const H2={addr:"fe80::66f6:2276:f689:9e11",sol:"ff02::1:ff89:9e11",solMAC:"33:33:ff:89:9e:11"};
+const H3={addr:"fe80::3d1e:6ab9:c9fc:13c7",sol:"ff02::1:fffc:13c7",solMAC:"33:33:ff:fc:13:c7"};
+const H4={addr:"fe80::e49c:888b:91fb:384f",sol:"ff02::1:fffb:384f",solMAC:"33:33:ff:fb:38:4f"};
 
 const POS={H1:150,H2:483,H3:783,H4:1083};
 const SWITCH_X=620, SWITCH_Y=134, ROUTER_Y=42;
@@ -273,11 +282,7 @@ function act(){
     case 2:
       showNeighbors();
       $("host1").querySelector(".device-host").classList.add("active");
-      $("infoH1").innerHTML=
-        T(POS.H1,290,"k","fe80:: + IID")+
-        T(POS.H1,308,"v",H1.iid)+
-        T(POS.H1,330,"final",H1.full)+
-        T(POS.H1,352,"k","estado: TENTATIVA");
+      animateConcat();
       break;
     case 3:
       $("host1").querySelector(".device-host").classList.add("active");
@@ -307,6 +312,53 @@ function animatePacket(pktId,lblId,x1,y1,x2,y2,duration,onComplete){
     else{if(onComplete)onComplete()}
   }
   const id=requestAnimationFrame(f);anims.push(id);
+}
+
+// ---------- Paso 3: prefijo fe80::/64 + IID = dirección tentativa ----------
+const CAT={x:8,y:24,w:535,h:92,row:66,preW:120,iidW:212,gap:36};
+
+function animateConcat(){
+  const x0=CAT.x+15, xIid=x0+CAT.preW+CAT.gap, xEnd=x0+CAT.preW+CAT.iidW, y=CAT.row;
+  const lerp=(a,b,k)=>a+(b-a)*k;
+  const at=(id,x,y,s=1)=>$(id).setAttribute("transform",`translate(${x} ${y}) scale(${s})`);
+  const phase=t=>$("catPhase").textContent=t;
+  const h1=$("host1").querySelector(".device-host");
+  // Debajo de H1 se parte del IID generado en el paso 2
+  $("infoH1").innerHTML=T(POS.H1,330,"k","IID generada =")+T(POS.H1,348,"v",H1.iid);
+  $("infoMsg").innerHTML=`
+    <text class="cat-phase" id="catPhase" x="${CAT.x+3}" y="15"></text>
+    <rect class="cat-panel" x="${CAT.x}" y="${CAT.y}" width="${CAT.w}" height="${CAT.h}" rx="8"/>
+    <text class="cat-head" x="${x0}" y="${CAT.y+26}">Prefijo (64 bits)</text>
+    <text class="cat-head" x="${xIid}" y="${CAT.y+26}">IID (64 bits)</text>
+    <g id="catPre" class="cat-pre" style="display:none"><rect width="${CAT.preW}" height="32" rx="5"/><text class="cat-v" x="${CAT.preW-8}" y="22" style="text-anchor:end">fe80::</text></g>
+    <g id="catIid" class="cat-iid" style="display:none"><rect width="${CAT.iidW}" height="32" rx="5"/><text class="cat-v" x="8" y="22">${H1.iid}</text></g>
+    <text class="cat-op" id="catPlus" x="${xIid-CAT.gap/2}" y="${y+24}" style="opacity:0">+</text>
+    <g id="catEnd" style="display:none"><text class="cat-v" x="${xEnd+7}" y="${y+22}">/64</text>
+      <g class="tent"><rect x="${xEnd+50}" y="${y+2}" width="112" height="28" rx="14"/><text x="${xEnd+106}" y="${y+21}">TENTATIVA</text></g></g>`;
+
+  phase("1. H1 toma el prefijo link-local fe80::/64");
+  h1.classList.add("sending");
+  at("catPre",POS.H1,HOST_Y,.1); $("catPre").style.display="";
+  tween(1300,k=>at("catPre",lerp(POS.H1,x0,k),lerp(HOST_Y,y,k),lerp(.1,1,k)),()=>later(()=>{
+    phase("2. H1 toma el IID que generó en el paso 2");
+    at("catIid",POS.H1-CAT.iidW/2,326); $("catIid").style.display="";
+    tween(1400,k=>at("catIid",lerp(POS.H1-CAT.iidW/2,xIid,k),lerp(326,y,k)),()=>{
+      h1.classList.remove("sending");
+      $("catPlus").style.opacity=1;
+      later(()=>{
+        phase("3. H1 concatena prefijo + IID = dirección de 128 bits");
+        tween(1200,k=>{$("catPlus").style.opacity=1-k;at("catIid",lerp(xIid,x0+CAT.preW,k),y)},()=>later(()=>{
+          phase("4. La dirección queda en estado tentative: falta ejecutar DAD");
+          $("catEnd").style.display="";
+          $("infoH1").innerHTML=
+            T(POS.H1,290,"k","fe80:: + IID")+
+            T(POS.H1,308,"v",H1.iid)+
+            T(POS.H1,330,"final",H1.full)+
+            T(POS.H1,352,"k","estado: TENTATIVA");
+        },900));
+      },1300);
+    });
+  },600));
 }
 
 // ---------- Paso 4: el mensaje NS DAD nace en H1 ----------
@@ -442,7 +494,7 @@ function animateNSBroadcast(onSwitch){
 }
 
 function go(i){cur=i;render()}
-const stepTime=()=>(cur===3?14500:5500)/speed;
+const stepTime=()=>(cur===3?14500:cur===2?10500:5500)/speed;
 function schedule(){clearTimeout(timer);timer=setTimeout(()=>{if(cur<steps.length-1){go(cur+1);schedule()}else stop()},stepTime())}
 function stop(){playing=false;clearTimeout(timer);$("btnPlay").textContent="▶ Reproducir"}
 $("btnPlay").onclick=()=>{if(playing){stop();return}if(cur>=steps.length-1)go(0);playing=true;$("btnPlay").textContent="⏸ Pausar";schedule()};
