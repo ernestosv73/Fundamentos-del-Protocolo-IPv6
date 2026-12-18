@@ -8,10 +8,6 @@
 4. [Detección de Prefijo de Red Anunciado por Router (Router Advertisement - RA)](03_router_advertisement.md)
 5. [Autoconfiguración de Direcciones IPv6 Global Unicast sin Estado (SLAAC)](04_slaac_global.md)
 
-### Animaciones
-1. [Autoconfiguración de Direcciones IPv6 de enlace local](01_animacion_link_local.html)
-2. [Autoconfiguración de Direcciones IPv6 global unicast](slaac_ipv6_gua.html)
-
 ### Prácticas de laboratorio
 1. [Comprobación de configuraciones IPv6 en Windows](practica_laboratorio_ipv6_iid_windows.md)
 2. [Comprobación de configuraciones IPv6 en Linux](practica_laboratorio_ipv6_iid_ubuntu.md)
