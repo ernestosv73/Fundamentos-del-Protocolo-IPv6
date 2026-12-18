@@ -15,13 +15,13 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:14px}
   .container{max-width:1400px;margin:0 auto}
-  h1{font-size:1.4rem;font-weight:700}
-  .subtitle{color:var(--mute);font-size:.9rem;margin:4px 0 12px}
+  h1{font-size:1.6rem;font-weight:700}
+  .subtitle{color:var(--mute);font-size:1.15rem;margin:2px 0 10px}
   .topology{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;position:relative}
-  .status-badge{position:absolute;top:12px;right:12px;background:var(--card);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:.85rem;font-weight:600;color:var(--mute);z-index:2}
+  .status-badge{position:absolute;top:12px;right:12px;background:var(--card);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:1rem;font-weight:600;color:var(--mute);z-index:2}
   .status-badge.running{background:#dbeafe;color:var(--primary);border-color:var(--primary)}
   .status-badge.done{background:#d1fae5;color:var(--success);border-color:var(--success)}
-  svg{width:100%;height:auto;max-height:max(420px,calc(100vh - 330px));display:block}
+  svg{width:100%;height:auto;max-height:max(640px,calc(100vh - 320px));display:block}
 
   .device-router{fill:var(--router)}
   .device-switch{fill:var(--switch)}
@@ -34,64 +34,70 @@
   @keyframes dash{to{stroke-dashoffset:-10}}
   .packet{fill:var(--packet);opacity:0;stroke:#b45309;stroke-width:1.5}
   .packet.visible{opacity:1}
-  .lbl{font-size:15px;font-weight:700;fill:var(--text);text-anchor:middle}
+  .lbl{font-size:17px;font-weight:700;fill:var(--text);text-anchor:middle}
   .whit{fill:#fff}
-  .hname{font-size:14px;font-weight:600;fill:var(--text);text-anchor:middle}
+  .hname{font-size:16px;font-weight:600;fill:var(--text);text-anchor:middle}
   .info text{font-size:13px;text-anchor:middle;font-family:"Fira Code",Consolas,monospace}
-  .info .k{fill:var(--mute);font-family:system-ui,sans-serif;font-weight:600;font-size:12.5px}
-  .info .v{fill:var(--primary);font-weight:700;font-size:14px}
-  .info .warn{fill:var(--danger);font-weight:700;font-size:13.5px}
-  .info .ok{fill:var(--success);font-weight:700;font-size:14px}
-  .info .final{fill:var(--text);font-weight:700;font-size:13.5px}
+  .info .k{fill:var(--mute);font-family:system-ui,sans-serif;font-weight:600;font-size:14.5px}
+  .info .v{fill:var(--primary);font-weight:700;font-size:15.5px}
+  .info .warn{fill:var(--danger);font-family:system-ui,sans-serif;font-weight:700;font-size:15px}
+  .info .ok{fill:var(--success);font-weight:700;font-size:16px}
+  .info .final{fill:var(--text);font-weight:700;font-size:15px}
 
   .msg-panel{fill:#fffbeb;stroke:var(--warning);stroke-width:2;rx:8}
-  .msg-title{fill:var(--warning);font-family:system-ui,sans-serif;font-weight:700;font-size:14px;text-anchor:middle}
+  .msg-title{fill:var(--warning);font-family:system-ui,sans-serif;font-weight:700;font-size:15px;text-anchor:middle}
   .info .msg-k, .info .msg-v { text-anchor:start; }
-  .msg-k{fill:var(--mute);font-family:system-ui,sans-serif;font-weight:600;font-size:12px}
-  .msg-v{fill:var(--text);font-family:"Fira Code",Consolas,monospace;font-weight:700;font-size:12.5px}
+  .info .msg-k{fill:var(--mute);font-family:system-ui,sans-serif;font-weight:600;font-size:13.5px}
+  .info .msg-v{fill:var(--text);font-family:"Fira Code",Consolas,monospace;font-weight:700;font-size:13.5px}
   .t-win{fill:#0f172a;stroke:#334155}
   .t-bar{fill:#334155}
-  .info .t-title{fill:#e2e8f0;font-size:11px;font-weight:600}
-  .info .t-line{fill:#e2e8f0;font-size:11px;text-anchor:start;white-space:pre}
+  .info .t-title{fill:#e2e8f0;font-size:13px;font-weight:600}
+  .info .t-line{fill:#e2e8f0;font-size:13px;text-anchor:start;white-space:pre}
   .t-prompt{fill:#4ade80;font-weight:700}
   .t-cmd{fill:#fff;font-weight:700}
   .t-addr{fill:#7dd3fc}
   .t-mac{fill:#fcd34d}
-  .info .r1-note{fill:#b91c1c;font-family:system-ui,sans-serif;font-weight:700;font-size:13px;text-anchor:start}
+  .info .r1-note{fill:#b91c1c;font-family:system-ui,sans-serif;font-weight:700;font-size:15px;text-anchor:start}
   .wait-bg{fill:var(--border)}
   .wait-bar{fill:var(--warning)}
   .filter-box{fill:#fef2f2;stroke:var(--danger);stroke-width:1.5}
-  .info .filter-txt{fill:#b91c1c;font-family:system-ui,sans-serif;font-weight:700;font-size:15px}
+  .info .filter-txt{fill:#b91c1c;font-family:system-ui,sans-serif;font-weight:700;font-size:17px}
+  .cmp-box{fill:#0f172a;stroke:var(--danger);stroke-width:1.5}
+  .cmp-row{fill:none;stroke:var(--danger);stroke-width:2}
+  .info .cmp-txt{fill:#94a3b8;font-size:14px;font-weight:700;text-anchor:start;white-space:pre}
+  .cmp-ns{fill:#4ade80}
+  .cmp-host{fill:#fca5a5}
+  .info .cmp-ne{fill:#f87171;font-size:30px;font-weight:700;font-family:system-ui,sans-serif}
   .msg-link{stroke:var(--warning);stroke-width:2;stroke-dasharray:5 4;fill:none}
-  .info .msg-phase{fill:#b45309;font-family:system-ui,sans-serif;font-weight:700;font-size:13px;text-anchor:start}
+  .info .msg-phase{fill:#b45309;font-family:system-ui,sans-serif;font-weight:700;font-size:15px;text-anchor:start}
   .device-host.sending{stroke:var(--warning);stroke-width:4;animation:pulse .7s ease-in-out infinite alternate}
   @keyframes pulse{from{stroke-opacity:.25}to{stroke-opacity:1}}
-  .pkt-lbl{font-size:12px;font-weight:700;fill:#1a202c;text-anchor:middle;opacity:0}
+  .pkt-lbl{font-size:14px;font-weight:700;fill:#1a202c;text-anchor:middle;opacity:0}
   .mac-green{fill:#10b981;font-weight:800}
 
-  .bar{margin-bottom:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+  .bar{margin-bottom:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
   .dots{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   .dot{width:46px;height:46px;border-radius:50%;background:var(--border);color:var(--mute);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;cursor:pointer;transition:all .25s ease;border:2px solid transparent}
   .dot:hover{transform:scale(1.08)}
   .dot.active{background:var(--primary);color:#fff;transform:scale(1.12)}
   .dot.done{background:var(--success);color:#fff}
   .stepinfo{text-align:center}
-  .stepinfo .t{font-size:1.15rem;font-weight:700;color:var(--primary)}
-  .stepinfo .d{font-size:.95rem;color:var(--text);margin-top:6px;line-height:1.5;min-height:3em}
+  .stepinfo .t{font-size:1.35rem;font-weight:700;color:var(--primary)}
+  .stepinfo .d{font-size:1.1rem;color:var(--text);margin-top:4px;line-height:1.4;min-height:2.8em}
   .controls{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-  .btn{background:var(--primary);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;transition:background .2s}
+  .btn{background:var(--primary);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-weight:600;font-size:1rem;cursor:pointer;transition:background .2s}
   .btn:hover{background:#2563eb}
   .btn:disabled{background:var(--border);color:var(--mute);cursor:not-allowed}
   .btn-sec{background:#fff;color:var(--text);border:1px solid var(--border)}
   .btn-sec:hover{background:var(--card)}
-  .spd{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--mute)}
+  .spd{display:flex;align-items:center;gap:8px;font-size:1rem;color:var(--mute)}
   .spd input{width:100px;accent-color:var(--primary)}
 </style>
 </head>
 <body>
 <div class="container">
   <h1>🔍 DAD - Duplicate Address Detection IPv6</h1>
-  <p class="subtitle">Proceso de validación de dirección link-local · 4 Hosts Linux · Haz clic en un paso para visualizar el evento</p>
+  <p class="subtitle">Proceso de Detección de Dirección Duplicada. Haz clic en un paso para visualizar el evento.</p>
 
   <div class="bar">
     <div class="dots" id="dots"></div>
@@ -110,12 +116,12 @@
 
   <div class="topology">
     <div class="status-badge" id="statusBadge">Listo para iniciar</div>
-    <svg viewBox="0 -20 1240 620" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 -6 1240 622" xmlns="http://www.w3.org/2000/svg">
       <line class="link" id="link-rs" x1="620" y1="66" x2="620" y2="115"/>
-      <line class="link" id="link-s1" x1="572" y1="153" x2="150" y2="200"/>
-      <line class="link" id="link-s2" x1="596" y1="153" x2="483" y2="200"/>
-      <line class="link" id="link-s3" x1="620" y1="153" x2="783" y2="200"/>
-      <line class="link" id="link-s4" x1="644" y1="153" x2="1083" y2="200"/>
+      <line class="link active" id="link-s1" x1="572" y1="153" x2="150" y2="200"/>
+      <line class="link active" id="link-s2" x1="596" y1="153" x2="483" y2="200"/>
+      <line class="link active" id="link-s3" x1="620" y1="153" x2="783" y2="200"/>
+      <line class="link active" id="link-s4" x1="644" y1="153" x2="1083" y2="200"/>
 
       <circle cx="620" cy="42" r="24" class="device-router"/>
       <text x="620" y="48" class="lbl whit">R1</text>
@@ -154,6 +160,7 @@
       <g id="infoH2" class="info"></g>
       <g id="infoH3" class="info"></g>
       <g id="infoH4" class="info"></g>
+      <g id="infoCmp" class="info"></g>
       <g id="infoFilter" class="info"></g>
       <g id="infoMsg" class="info"></g>
     </svg>
@@ -190,17 +197,16 @@ function later(fn,ms){timeouts.push(setTimeout(fn,ms/speed))}
 
 function clearHL(){
   document.querySelectorAll(".device-host").forEach(h=>h.classList.remove("active","success","sending"));
-  document.querySelectorAll(".link").forEach(l=>l.classList.remove("active"));
   ["pkt","pkt2","pkt3","pkt4","pkt5"].forEach(id=>{$(id).classList.remove("visible")});
   ["pktLbl","pkt2Lbl","pkt3Lbl","pkt4Lbl","pkt5Lbl"].forEach(id=>{$(id).style.opacity=0});
-  $("infoH1").innerHTML="";$("infoH2").innerHTML="";$("infoH3").innerHTML="";$("infoH4").innerHTML="";$("infoMsg").innerHTML="";$("infoFilter").innerHTML="";$("infoR1").innerHTML="";
+  $("infoH1").innerHTML="";$("infoH2").innerHTML="";$("infoH3").innerHTML="";$("infoH4").innerHTML="";$("infoMsg").innerHTML="";$("infoFilter").innerHTML="";$("infoR1").innerHTML="";$("infoCmp").innerHTML="";
   clearAnims();
 }
 
 function T(x,y,cls,txt){return `<text x="${x}" y="${y}" class="${cls}">${txt}</text>`}
 
 // Terminal CLI debajo de cada host
-const TERM={w:290,y:258,bar:20,lh:15,h:184};
+const TERM={w:290,y:258,bar:20,lh:18,h:232};
 const NOTE_Y=TERM.y+TERM.h+19;
 function terminal(cx,name,h,onlyMaddr){
   const x=cx-TERM.w/2, y=TERM.y;
@@ -208,7 +214,8 @@ function terminal(cx,name,h,onlyMaddr){
     [0,"cmd","ip -6 addr"],
     [0,"",`inet6 <tspan class="t-addr">${h.addr}</tspan>/64`],
     [2,"","scope link stable-privacy"],
-    [2,"","valid_lft forever preferred_lft forever"],
+    [2,"","valid_lft forever"],
+    [2,"","preferred_lft forever"],
     [0,"cmd","ip maddr"],
     [2,"","link  33:33:00:00:00:01"],
     [2,"",`link  <tspan class="t-mac">${h.solMAC}</tspan>`],
@@ -216,14 +223,14 @@ function terminal(cx,name,h,onlyMaddr){
     [2,"","inet6 ff02::1"],
     [2,"","inet6 ff01::1"]
   ];
-  if(onlyMaddr)lines=lines.slice(4);
+  if(onlyMaddr)lines=lines.slice(5);
   const winH=TERM.bar+14+lines.length*TERM.lh;
   return `
     <rect class="t-win" x="${x}" y="${y}" width="${TERM.w}" height="${winH}" rx="7"/>
     <path class="t-bar" d="M${x} ${y+TERM.bar}v-13a7 7 0 0 1 7-7h${TERM.w-14}a7 7 0 0 1 7 7v13z"/>
     <circle cx="${x+12}" cy="${y+10}" r="3.5" fill="#ef4444"/><circle cx="${x+24}" cy="${y+10}" r="3.5" fill="#f59e0b"/><circle cx="${x+36}" cy="${y+10}" r="3.5" fill="#10b981"/>
     <text class="t-title" x="${cx}" y="${y+14}">${name}</text>`+
-    lines.map(([ind,c,t],i)=>`<text class="t-line" x="${x+9+ind*6.6}" y="${y+TERM.bar+15+i*TERM.lh}">${c?`<tspan class="t-prompt">$</tspan> <tspan class="t-cmd">${t}</tspan>`:t}</text>`).join("");
+    lines.map(([ind,c,t],i)=>`<text class="t-line" x="${x+9+ind*7.8}" y="${y+TERM.bar+15+i*TERM.lh}">${c?`<tspan class="t-prompt">$</tspan> <tspan class="t-cmd">${t}</tspan>`:t}</text>`).join("");
 }
 
 // Información de los hosts ya configurados (se mantiene visible en todos los pasos)
@@ -251,7 +258,6 @@ function act(){
   switch(cur){
     case 0:
       $("host1").querySelector(".device-host").classList.add("active");
-      $("link-s1").classList.add("active");$("link-s2").classList.add("active");$("link-s3").classList.add("active");$("link-s4").classList.add("active");
       showNeighbors();
       break;
     case 1:
@@ -262,7 +268,7 @@ function act(){
         T(POS.H1,308,"v","pseudo-aleatorio")+
         T(POS.H1,330,"k","IID generada =")+
         T(POS.H1,348,"v",H1.iid)+
-        T(POS.H1,370,"warn","MAC NO interviene");
+        T(POS.H1,370,"warn","Sin intervención de la MAC address");
       break;
     case 2:
       showNeighbors();
@@ -304,7 +310,7 @@ function animatePacket(pktId,lblId,x1,y1,x2,y2,duration,onComplete){
 }
 
 // ---------- Paso 4: el mensaje NS DAD nace en H1 ----------
-const MSG={x:8,y:408,w:320,h:180};
+const MSG={x:8,y:426,w:320,h:180};
 
 function msgPanel(){
   const {x,y,w,h}=MSG;
@@ -341,8 +347,8 @@ function placeMsg(el,k){
 function animateNSFromH1(){
   const h1=$("host1").querySelector(".device-host");
   $("infoMsg").innerHTML=`
-    <line class="msg-link" id="msgLink" x1="22" y1="382" x2="22" y2="${MSG.y}" style="opacity:0"/>
-    <text class="msg-phase" id="msgPhase" x="32" y="400"></text>
+    <line class="msg-link" id="msgLink" x1="22" y1="400" x2="22" y2="${MSG.y}" style="opacity:0"/>
+    <text class="msg-phase" id="msgPhase" x="32" y="418"></text>
     <g id="msgPanel" style="display:none">${msgPanel()}</g>
     <g id="msgCopy" style="display:none">${msgPanel()}</g>`;
   const panel=$("msgPanel"), copy=$("msgCopy"), phase=$("msgPhase");
@@ -364,7 +370,6 @@ function animateNSFromH1(){
         tween(1100,k=>{placeMsg(copy,1-k);copy.style.opacity=1-.35*k},()=>{
           copy.remove();
           h1.classList.remove("sending");
-          $("link-s1").classList.add("active");
           // 4) El paquete NS viaja al switch, que lo replica (incluido el puerto de R1)
           animateNSBroadcast(()=>{phase.textContent="4. SW1 replica el NS de H1"});
         });
@@ -401,33 +406,43 @@ function animateRetransWait(){
 
 function hidePacket(id){$(id).classList.remove("visible");$(id+"Lbl").style.opacity=0}
 
+// Compara la MAC destino del NS con la MAC Solicited-Node de cada host
+const FILTER_Y=TERM.y+TERM.h+66;
+function showMacCompare(n,h){
+  const x=POS[n]-TERM.w/2, y=TERM.y+TERM.h+8;
+  const rowY=TERM.y+TERM.bar+15+7*TERM.lh;          // renglón "link 33:33:ff:…" de la terminal
+  const part=(mac,cls)=>`33:33:ff:<tspan class="${cls}">${mac.slice(9)}</tspan>`;
+  $("infoCmp").innerHTML+=`
+    <rect class="cmp-row" x="${x+5}" y="${rowY-14}" width="${TERM.w-10}" height="19" rx="4"/>
+    <rect class="cmp-box" x="${x}" y="${y}" width="${TERM.w}" height="50" rx="7"/>
+    <text class="cmp-txt" x="${x+10}" y="${y+20}">NS    ${part(H1.solMAC,"cmp-ns")}</text>
+    <text class="cmp-txt" x="${x+10}" y="${y+40}">link  ${part(h.solMAC,"cmp-host")}</text>
+    <text class="cmp-ne" x="${x+TERM.w-30}" y="${y+35}">≠</text>`;
+}
+
 // Mensaje único a lo largo de H2, H3 y H4
 function showL2Filter(){
   const x1=POS.H2-TERM.w/2, x2=POS.H4+TERM.w/2;
   $("infoFilter").innerHTML=`
-    <rect class="filter-box" x="${x1}" y="${NOTE_Y-7}" width="${x2-x1}" height="34" rx="7"/>
-    <text class="filter-txt" x="${(x1+x2)/2}" y="${NOTE_Y+15}">${FILTER_TXT}</text>`;
+    <rect class="filter-box" x="${x1}" y="${FILTER_Y}" width="${x2-x1}" height="34" rx="7"/>
+    <text class="filter-txt" x="${(x1+x2)/2}" y="${FILTER_Y+23}">${FILTER_TXT}</text>`;
 }
 
 function animateNSBroadcast(onSwitch){
   animatePacket("pkt","pktLbl",POS.H1,HOST_Y,SWITCH_X,SWITCH_Y,1200/speed,()=>{
     if(onSwitch)onSwitch();
-    $("link-s2").classList.add("active");
-    $("link-s3").classList.add("active");
-    $("link-s4").classList.add("active");
-    $("link-rs").classList.add("active");
     animatePacket("pkt5","pkt5Lbl",SWITCH_X,SWITCH_Y,SWITCH_X,ROUTER_Y,900/speed,()=>{
       $("infoR1").innerHTML=`<text class="r1-note" x="${SWITCH_X+34}" y="${ROUTER_Y+5}">R1 descarta el NS: no tiene suscripto ese grupo</text>`;
       later(()=>hidePacket("pkt5"),600)});
-    animatePacket("pkt2","pkt2Lbl",SWITCH_X,SWITCH_Y,POS.H2,HOST_Y,900/speed,()=>{later(()=>hidePacket("pkt2"),600)});
-    animatePacket("pkt3","pkt3Lbl",SWITCH_X,SWITCH_Y,POS.H3,HOST_Y,900/speed,()=>{later(()=>hidePacket("pkt3"),600)});
-    animatePacket("pkt4","pkt4Lbl",SWITCH_X,SWITCH_Y,POS.H4,HOST_Y,900/speed,()=>{showL2Filter();later(()=>hidePacket("pkt4"),600)});
+    animatePacket("pkt2","pkt2Lbl",SWITCH_X,SWITCH_Y,POS.H2,HOST_Y,900/speed,()=>{showMacCompare("H2",H2);later(()=>hidePacket("pkt2"),600)});
+    animatePacket("pkt3","pkt3Lbl",SWITCH_X,SWITCH_Y,POS.H3,HOST_Y,900/speed,()=>{showMacCompare("H3",H3);later(()=>hidePacket("pkt3"),600)});
+    animatePacket("pkt4","pkt4Lbl",SWITCH_X,SWITCH_Y,POS.H4,HOST_Y,900/speed,()=>{showMacCompare("H4",H4);later(showL2Filter,1300);later(()=>hidePacket("pkt4"),600)});
     later(()=>hidePacket("pkt"),200);
   });
 }
 
 function go(i){cur=i;render()}
-const stepTime=()=>(cur===3?12500:5500)/speed;
+const stepTime=()=>(cur===3?14500:5500)/speed;
 function schedule(){clearTimeout(timer);timer=setTimeout(()=>{if(cur<steps.length-1){go(cur+1);schedule()}else stop()},stepTime())}
 function stop(){playing=false;clearTimeout(timer);$("btnPlay").textContent="▶ Reproducir"}
 $("btnPlay").onclick=()=>{if(playing){stop();return}if(cur>=steps.length-1)go(0);playing=true;$("btnPlay").textContent="⏸ Pausar";schedule()};
