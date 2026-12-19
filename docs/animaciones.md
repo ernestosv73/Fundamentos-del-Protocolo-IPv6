@@ -8,7 +8,7 @@ Animaciones interactivas, paso a paso, de los procesos de autoconfiguración de 
 
     ---
 
-    Generación del IID, formación de la dirección `fe80::/64` tentativa y Detección de Direcciones Duplicadas (DAD).
+    Generación del IID. Generación de la dirección `fe80::/64` tentativa y Detección de Direcciones Duplicadas (DAD).
 
     [:octicons-play-24: Abrir animación](01_animacion_link_local.html){ target=_blank }
 
