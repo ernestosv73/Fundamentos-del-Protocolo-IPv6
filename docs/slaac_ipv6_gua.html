@@ -112,6 +112,7 @@
   .t-addr{fill:#7dd3fc}
   .t-gua{fill:#c4b5fd}
   .t-mac{fill:#fcd34d}
+  .t-gw{fill:#4ade80;font-weight:700}
 
   /* Resultados */
   .cmp-row{fill:none;stroke:var(--danger);stroke-width:2}
@@ -184,7 +185,7 @@
 const steps=[
  {t:"Paso 1 · Escenario inicial", time:6000, run:step1,
   d:"El escenario de red supone que H2, H3 y H4 ya ejecutaron MLDv2 y NS DAD, con sus direcciones IPv6 link-local y global unicast en estado preferred y el Host 1 ya autoconfiguró su dirección IPv6 link-local."},
- {t:"Paso 2 · Router Solicitation (RS) y Router Advertisement (RA)", time:21000, run:step2,
+ {t:"Paso 2 · Router Solicitation (RS) y Router Advertisement (RA)", time:24500, run:step2,
   d:"H1 envía un mensaje RS a la dirección multicast (ff02::2)."},
  {t:"Paso 3 · Direcciones GUA tentativas", time:13000, run:step3,
   d:"H1 concatena los IID que generó con el prefijo recibido 2001:db8:100::/64 para autoconfigurar sus direcciones IPv6 GUA tentativas."},
@@ -219,7 +220,8 @@ const HOSTS={
     groups:["ff02::1:ffa4:7bc5","ff02::1:ffb9:a221","ff02::1:fffb:384f"],
     macs:["33:33:ff:fb:38:4f","33:33:ff:b9:a2:21","33:33:ff:a4:7b:c5"]}
 };
-const R1={lla:"fe80::183a:4ff:feff:1"};
+// Origen del RA y, por lo tanto, next-hop de la ruta por defecto de H1
+const R1={lla:"fe80::18cd:4ff:feff:1"};
 
 // Direcciones GUA de H1 · flags: salida de "ip -6 addr" con la dirección tentativa y ya validada
 const PREFIX="2001:db8:100:0:";
@@ -239,10 +241,10 @@ const RS={cls:"rs",name:"RS",x:5,y:30,w:485,h:202,from:[167,307],title:"📦 Men
   ["k","IPv6 Header"],["v",`Src: ${HOSTS.H1.lla} | Dst: ff02::2`],["v","Hop Limit: 255"],
   ["k","ICMPv6 Header"],["v","Type: Router Solicitation (133)"],
   ["v",`Option: Source Link-Layer Address (1): <tspan class="msg-mac">${HOSTS.H1.mac}</tspan>`]]};
-const RA={cls:"ra",name:"RA",x:800,y:0,w:503,h:238,from:[670,60],title:"📦 Mensaje RA (origen R1)",rows:[
+const RA={cls:"ra",name:"RA",x:800,y:0,w:503,h:243,lh:17,from:[670,60],title:"📦 Mensaje RA (origen R1)",rows:[
   ["k","Ethernet Header"],["v",`Dest MAC: <tspan class="msg-mac">${HOSTS.H1.mac}</tspan>`],
   ["k","IPv6 Header"],["v",`Src: ${R1.lla} | Dst: ${HOSTS.H1.lla}`],["v","Hop Limit: 255"],
-  ["k","ICMPv6 Header"],["v","Type: Router Advertisement (134)"],["v","Flags: M = 0  O = 0  Prf = 0"],
+  ["k","ICMPv6 Header"],["v","Type: Router Advertisement (134)"],["v","Flags: M = 0  O = 0  Prf = 0"],["v","Router Lifetime: 1800"],
   ["v","Prefix: 2001:db8:100::/64"],["v","Flags: A = 1  L = 1"],["v","RDNSS: 2001:db8:100::53"]]};
 
 const PT={R1:[670,60],SW:[670,224],H1:[167,307],H2:[504,307],H3:[837,307],H4:[1170,307]};
@@ -276,13 +278,16 @@ function add(parent,markup){
 const TL={   // renglones de terminal: [sangría, texto, esComando]
   addr:h=>[[0,"ip -6 addr",1],
     ...h.addrs.flatMap(([ip,tipo,flags])=>[[0,`inet6 <tspan class="t-${tipo==="gua"?"gua":"addr"}">${ip}</tspan>/64`],...flags.map(f=>[2,f])])],
+  route:()=>[[0,"ip -6 route",1],
+    [0,`default via <tspan class="t-gw">${R1.lla}</tspan> dev eth1`],
+    [2,"proto ra metric 1024 expires 1778sec"],[2,"hoplimit 64 pref medium"]],
   maddr:h=>[[0,"ip maddr",1],
     ...h.macs.map(m=>[2,`link  <tspan class="t-mac">${m}</tspan>`]),
     ...h.groups.map(g=>[2,`inet6 <tspan class="t-addr">${g}</tspan>`])]
 };
 const termH=n=>TERM.bar+14+n*TERM.lh;
-function terminal(name,lines){
-  const {x:cx,w}=HOSTS[name], x=cx-w/2, y=TERM.y;
+function terminal(name,lines,cx=HOSTS[name].x,y=TERM.y){
+  const w=HOSTS[name].w, x=cx-w/2;
   add("gTerm",`
     <rect class="t-win" x="${x}" y="${y}" width="${w}" height="${termH(lines.length)}" rx="7"/>
     <path class="t-bar" d="M${x} ${y+TERM.bar}v-13a7 7 0 0 1 7-7h${w-14}a7 7 0 0 1 7 7v13z"/>
@@ -293,7 +298,7 @@ function terminal(name,lines){
 
 function msgPanel(m){
   let y=m.y+24, out=`<rect class="msg-panel" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="8"/><text class="msg-title" x="${m.x+m.w/2}" y="${y}">${m.title}</text>`;
-  m.rows.forEach(([c,t])=>{y+=c==="k"?20:18;out+=`<text class="msg-${c}" x="${m.x+(c==="k"?12:20)}" y="${y}">${t}</text>`});
+  m.rows.forEach(([c,t])=>{y+=(m.lh||18)+(c==="k"?2:0);out+=`<text class="msg-${c}" x="${m.x+(c==="k"?12:20)}" y="${y}">${t}</text>`});
   const g=add("gMsg",out); g.setAttribute("class",m.cls); return g;
 }
 // k=0: mensaje contraído en el dispositivo de origen · k=1: panel desplegado
@@ -368,9 +373,19 @@ async function step2(){
   (await sendPacket(RA,"R1","SW")).remove();
   phase(RA,"6. SW1 reenvía el RA solo por el puerto de H1");
   const p=await sendPacket(RA,"SW","H1");
-  add("gNotes",`<text class="ok" x="167" y="${TERM.y+termH(6)+24}" text-anchor="middle">✓ RA recibido de R1</text>`);
+  const ok=add("gNotes",`<text class="ok" x="167" y="${TERM.y+termH(6)+24}" text-anchor="middle">✓ RA recibido de R1</text>`);
   await wait(700);
   p.remove();
+  await wait(1100);
+
+  // --- H1 instala la ruta por defecto: next-hop = dirección origen del RA ---
+  phase(RA,"7. H1 agrega a R1 como gateway por defecto en su tabla de enrutamiento");
+  ok.remove();
+  $("gTerm").firstElementChild.remove();
+  terminal("H1",[...TL.addr(HOSTS.H1),...TL.maddr(HOSTS.H1),...TL.route()]);
+  const {x:hx,w:hw}=HOSTS.H1;
+  add("gNotes",`<rect class="hl-new" x="${hx-hw/2+4}" y="${TERM.y+TERM.bar+15+7*TERM.lh-12}" width="${hw-8}" height="${16+2*TERM.lh}" rx="4"/>
+    <text class="ok" x="${hx}" y="${TERM.y+termH(10)+24}" text-anchor="middle">✓ Gateway por defecto configurado</text>`);
   badge("done","✓ Paso 2 completado");
 }
 
@@ -385,20 +400,20 @@ const at=(g,x,y,s=1)=>g.setAttribute("transform",`translate(${x} ${y}) scale(${s
 
 async function step3(){
   const x0=CAT.x+15, xIid=x0+CAT.preW+CAT.gap;
-  terminal("H1",[...TL.addr(HOSTS.H1),...TL.maddr(HOSTS.H1)]);
+  terminal("H1",[...TL.addr(HOSTS.H1),...TL.maddr(HOSTS.H1),...TL.route()]);
   NEIGHBORS.forEach(n=>terminal(n,[...TL.addr(HOSTS[n]),...TL.maddr(HOSTS[n])]));
   msgPanel(RA);
 
   const CATP={cls:"cat"};
   phase(CATP,"1. H1 toma el prefijo del RA: A = 1 habilita SLAAC");
-  const hl=add("gMsg",`<rect class="hl" x="${RA.x+12}" y="178" width="222" height="38" rx="5"/>`);
+  const hl=add("gMsg",`<rect class="hl" x="${RA.x+12}" y="186" width="222" height="36" rx="5"/>`);
   add("gMsg",`<rect class="cat-panel" x="${CAT.x}" y="${CAT.y}" width="${CAT.w}" height="${CAT.h}" rx="8"/>
     <text class="cat-head" x="${x0}" y="${CAT.y+24}">Prefijo (64 bits)</text>
     <text class="cat-head" x="${xIid}" y="${CAT.y+24}">IID (64 bits)</text>`+
     GUA.map((g,i)=>`<text class="cat-type" x="${x0}" y="${CAT.row[i]-9}">GUA ${i+1} · ${g.type}</text>`).join(""));
   await wait(1500);
   const pre=GUA.map(()=>chip("cat-pre",CAT.preW,PREFIX));
-  await tween(1500,k=>pre.forEach((c,i)=>at(c,lerp(RA.x+20,x0,k),lerp(178,CAT.row[i],k))));
+  await tween(1500,k=>pre.forEach((c,i)=>at(c,lerp(RA.x+20,x0,k),lerp(186,CAT.row[i],k))));
   hl.remove();
   await wait(700);
 
@@ -420,7 +435,7 @@ async function step3(){
   phase(CATP,"4. Las dos GUA quedan en estado tentative: falta ejecutar DAD");
   CAT.row.forEach(y=>add("gMsg",`<rect x="${xEnd+50}" y="${y+2}" width="112" height="28" rx="14"/><text x="${xEnd+106}" y="${y+21}">TENTATIVA</text>`).setAttribute("class","tent"));
   $("gTerm").firstElementChild.remove();
-  terminal("H1",[...h1Addr("flags"),...TL.maddr(HOSTS.H1)]);
+  terminal("H1",[...h1Addr("flags"),...TL.maddr(HOSTS.H1),...TL.route()]);
   badge("done","✓ Paso 3 completado");
 }
 
@@ -505,6 +520,7 @@ async function step5(){
   $("devH1").classList.remove("active");
   $("gTerm").firstElementChild.remove();
   terminal("H1",[...h1Addr("okFlags"),...TL.maddr(H1_GROUPS)]);
+  terminal("H1",TL.route(),1000,60);   // la ruta por defecto, en una segunda ventana de H1
   badge("done","✓ Completado");
 }
 
