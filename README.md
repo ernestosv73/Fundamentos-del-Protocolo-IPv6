@@ -12,3 +12,4 @@
 1. [Comprobación de configuraciones IPv6 en Windows](./docs/practica_laboratorio_ipv6_iid_windows.md)
 2. [Comprobación de configuraciones IPv6 en Linux](./docs/practica_laboratorio_ipv6_iid_ubuntu.md)
 3. [Comparativa IPv6 Windows vs Linux](./docs/comparativa_ipv6_iid_ubuntu_vs_windows.md)
+4. [Autoconfiguración de direcciones IPv6 SLAAC con Containerlab y GitHub Codespaces](https://github.com/ernestosv73/ipv6slaac)
