@@ -140,6 +140,7 @@ nav:
     - 4. Router Advertisement (RA): 03_router_advertisement.md
     - 5. Global Unicast (SLAAC): 04_slaac_global.md
   - 📚 Animaciones:
+    - Menú de animaciones: animaciones.md    # Debe ir primero: es la página que abre la pestaña
     - 1. Autoconfig Link-Local: 01_animacion_link_local.html
     - 2. Autoconfig Global-Unicast: slaac_ipv6_gua.html
   - 🧪 Laboratorios:
