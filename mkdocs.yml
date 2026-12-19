@@ -140,9 +140,8 @@ nav:
     - 4. Router Advertisement (RA): 03_router_advertisement.md
     - 5. Global Unicast (SLAAC): 04_slaac_global.md
   - 📚 Animaciones:
-    - Animaciones: animaciones/index.md
-    - 1. Autoconfig Link-Local: animaciones/01_animacion_link_local.html
-    - 2. Autoconfig Global-Unicast: animaciones/slaac_ipv6_gua.html
+    - 1. Autoconfig Link-Local: 01_animacion_link_local.html
+    - 2. Autoconfig Global-Unicast: slaac_ipv6_gua.html
   - 🧪 Laboratorios:
     - 1. Comprobación de configuraciones IPv6 en Windows: practica_laboratorio_ipv6_iid_windows.md
     - 2. Comprobación de configuraciones IPv6 en Linux: practica_laboratorio_ipv6_iid_ubuntu.md
